@@ -1,8 +1,6 @@
-importScripts(
-  "https://cdn.jsdelivr.net/gh/55gms/assets@bfac352da7d391bcb68e867ca5e55f20ea2b0fb7/lib/vendor-worker.js",
-);
+importScripts("/assets/lib/vendor-worker.js?v=0.0.14");
 
-const frames = self[["$j", "etController"].join("")];
+const frames = self[["$j", "etController"].join("")] || self.$scramjetController;
 
 // The controller owns RPC, activation, client claiming and worker recovery.
 // Leave local requests to the browser instead of intercepting every asset.

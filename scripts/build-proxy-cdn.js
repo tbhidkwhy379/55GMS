@@ -130,7 +130,7 @@ function editOnce(source, find, replace) {
 function editCore(source) {
   for (const [find, replace] of coreEdits)
     source = editOnce(source, find, replace);
-  return source;
+  return source.replaceAll("(?i:url)", "(?:[uU][rR][lL])");
 }
 
 // Same-length byte swaps only: the WASM addresses its strings by offset.

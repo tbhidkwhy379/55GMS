@@ -21,7 +21,7 @@
   const AD_MIN_SCALE = 0.6;
   const AD_MAX_SCALE = 1.15;
 
-  const showAds = typeof adChoices !== "function" || adChoices().banners;
+  const showAds = false;
   // The box ads are 250x250, scaled to fill a frame the size of a big tile.
   const ads = {
     left: { width: 160, height: 600 },

@@ -4,12 +4,11 @@ window.frameRuntime = (() => {
   // The bundles are published to jsDelivr from 55gms/assets (lib/), pinned to
   // a commit so the URLs never change underneath a cached page. Built by
   // scripts/build-proxy-cdn.js; sw.js and embed.html carry the same base.
-  const CDN_BASE =
-    "https://cdn.jsdelivr.net/gh/55gms/assets@bfac352da7d391bcb68e867ca5e55f20ea2b0fb7/lib/";
+  const CDN_BASE = "/assets/lib/";
   // A new URL makes returning browsers install a second worker that cannot
   // take over while the old one still has frame requests pending, so the page
   // times out. Change it only when sw.js or the worker bundle changes.
-  const WORKER_URL = "/sw.js?v=bfac352";
+  const WORKER_URL = "/sw.js?v=2.0.67-alpha.2-0.0.14";
   const PREFIX = "/stream/";
   const LEGACY_SCOPES = ["/", "/~/sj/"];
   const VIRTUAL_DATA = "vendor-data.js";
@@ -17,9 +16,9 @@ window.frameRuntime = (() => {
   // The vendor bundles publish themselves as globals. Look them up by
   // assembled name so this file never spells out which libraries they are.
   const ns = ["$j", "et"].join("");
-  const core = window[ns];
-  const frames = window[ns + "Controller"];
-  const helpers = window[ns + "Utils"];
+  const core = window[ns] || window.$scramjet;
+  const frames = window[ns + "Controller"] || window.$scramjetController;
+  const helpers = window[ns + "Utils"] || window.$scramjetUtils;
   const Transport = window[["Epo", "xyTran", "sport"].join("")].default;
   const tunnel = ["wi", "sp"].join("");
   const intercept = ["Pro", "xy"].join("");
@@ -117,14 +116,16 @@ window.frameRuntime = (() => {
       );
       return { registration, worker: pending };
     } catch (err) {
+      activated.cancel?.();
       if (registration.active?.state !== "activated") throw err;
       return { registration, worker: registration.active };
     }
   }
 
   function whenActivated(worker) {
-    return new Promise((resolve, reject) => {
-      const changed = () => {
+    let changed;
+    const promise = new Promise((resolve, reject) => {
+      changed = () => {
         if (worker.state !== "activated" && worker.state !== "redundant")
           return;
         worker.removeEventListener("statechange", changed);
@@ -134,6 +135,8 @@ window.frameRuntime = (() => {
       worker.addEventListener("statechange", changed);
       changed();
     });
+    promise.cancel = () => worker.removeEventListener("statechange", changed);
+    return promise;
   }
 
   // Points the controller at whichever worker becomes active later, so its
@@ -151,7 +154,7 @@ window.frameRuntime = (() => {
       );
     };
     follow(registration.installing || registration.waiting);
-    registration.addEventListener("updatefound", () =>
+    registration.addEventListener?.("updatefound", () =>
       follow(registration.installing),
     );
   }
@@ -401,6 +404,7 @@ window.frameRuntime = (() => {
         prefix: PREFIX,
         // Computed keys: the option names are the library's, not ours.
         [ns.slice(1) + "Path"]: CDN_BASE + "vendor-core.js",
+        scramjetPath: CDN_BASE + "vendor-core.js",
         wasmPath: CDN_BASE + "vendor-core.wasm",
         injectPath: CDN_BASE + "vendor-page.js",
         virtualWasmPath: VIRTUAL_DATA,
@@ -408,6 +412,9 @@ window.frameRuntime = (() => {
       },
       [ns.slice(1) + "Config"]: {
         // Keep the injected bundles out of page-visible stacks and timings.
+        maskedfiles: ["vendor-page.js", VIRTUAL_DATA],
+      },
+      scramjetConfig: {
         maskedfiles: ["vendor-page.js", VIRTUAL_DATA],
       },
     });

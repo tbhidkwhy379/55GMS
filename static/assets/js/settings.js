@@ -224,6 +224,9 @@ document.addEventListener("DOMContentLoaded", function () {
 // Ads card: premium accounts pick their ads (read by adChoices() in
 // script.js); everyone else sees the switches locked on.
 function setupAdSettings() {
+  var card = document.getElementById("adsCard");
+  if (card) card.style.display = "none";
+  return;
   var enabled = document.getElementById("adsEnabled");
   if (!enabled) return;
 

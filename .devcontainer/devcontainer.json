@@ -1,13 +1,15 @@
 {
-  "name": "55GMS",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "name": "55GMS Proxy Browser",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "updateContentCommand": "npm install",
   "postCreateCommand": "npm install && npm run build",
-  "postAttachCommand": "node .",
+  "postAttachCommand": "npm start",
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": {
-      "label": "55GMS",
-      "onAutoForward": "notify"
+      "label": "55GMS Proxy Browser",
+      "onAutoForward": "notify",
+      "visibility": "public"
     }
   }
 }

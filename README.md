@@ -1,63 +1,93 @@
-# 55GMS
+# 55GMS — Standalone Proxy Browser
 
-Welcome to 55GMS, a website for unblocked games, apps, and proxies. Our goal is to provide a safe and enjoyable experience for users who want to access blocked content.
+55GMS is a fast, self-contained, **ad-free** web proxy browser built on Scramjet, Epoxy Transport, and a built-in Wisp v2 server. It runs out of the box with zero external database, Redis, or CDN dependencies.
 
-![GitHub repo size](https://img.shields.io/github/repo-size/55gms/55gms)
-![Commit](https://img.shields.io/github/commit-activity/w/55gms/55gms)
-![Site](https://img.shields.io/website?url=https%3A%2F%2F55gms.com)
-![Uptime](https://img.shields.io/uptimerobot/ratio/7/m793507060-97e6bef63b62591b668ced4f)
+---
 
-## Contributing
+## Features
 
-Contributing to 55GMS is simple, all you need is to fork this repository and create a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) that we will review and maybe merge.
+- **100% Ad-Free & Tracker-Free**: No banner ads, AdSense, partner scripts, or analytics trackers.
+- **Full Multi-Tab Browser Shell**:
+  - Tab management: create, close, pin/unpin, drag-and-drop reorder, restore recently closed tabs, and session persistence across reloads.
+  - Address & Search Omnibox: direct URL navigation and DuckDuckGo search with live autocomplete (`/api/autocomplete`).
+  - Bookmarks & Quick Shortcuts: persistent bookmarks drawer and New Tab shortcuts.
+  - Collapsible Bottom Dock & Fullscreen Mode: maximize screen real estate while browsing.
+- **Self-Contained Proxy Stack**:
+  - **Scramjet Core + Controller** served locally from `/assets/lib/` (`vendor-core.js`, `vendor-core.wasm`, `vendor-frame.js`, `vendor-page.js`, `vendor-worker.js`, `vendor-util.js`).
+  - **Epoxy Transport** (`/assets/lib/vendor-net.js`) performing end-to-end TLS inside the browser via WebAssembly.
+  - **Built-in Wisp v2 Server** (`@mercuryworkshop/wisp-js/server`) mounted automatically on `/api/live/` and `/wisp/`.
 
-## Deploying
+---
 
-### Quick Deployment
+## Running in GitHub Codespaces
 
-> [!NOTE]
-> You **can't** deploy to static hosts, like Netlify, Cloudflare Pages, or GitHub Pages.
+This repository includes a preconfigured `.devcontainer/devcontainer.json` so it starts automatically in GitHub Codespaces:
 
-[![Deploy to Render](https://binbashbanana.github.io/deploy-buttons/buttons/remade/render.svg)](https://render.com/deploy?repo=https://github.com/55gms/55GMS)
-[![Deploy to Koyeb](https://binbashbanana.github.io/deploy-buttons/buttons/remade/koyeb.svg)](https://app.koyeb.com/deploy?type=git&repository=github.com/55gms/55GMS&branch=main&name=55gms)
-[![Deploy to Cyclic](https://binbashbanana.github.io/deploy-buttons/buttons/remade/cyclic.svg)](https://app.cyclic.sh/api/app/deploy/55gms/55GMS)
+1. Click **Code** at the top of the repository -> **Codespaces** -> **Create codespace on main**.
+2. Once the container finishes building (`npm install && npm run build`), the server starts automatically (`npm start`) on port `8080`.
+3. In the **Ports** tab (or when the popup appears in the bottom-right corner), set port `8080`'s visibility to **Public** and open the forwarded `https://<codespace-name>-8080.app.github.dev` address in your browser.
+   - If the server is not running yet, run `npm start` (or `node .`) in the terminal.
 
-### Deploy to Codespaces
+> **Note:** GitHub Codespaces automatically pauses inactive environments after a period of inactivity.
 
-#### Note, Codespaces does not let your site run forever, if you leve the codespaces tab alone for to long it will turn your site off.
+---
 
-At the top of this repo, click Code.
-![image](https://github.com/user-attachments/assets/f39210a7-33a2-4ee8-b8da-97a894ddbf03)
+## Running Locally
 
-Then click Create Codespaces on Main
+### Prerequisites
 
-You should be redirected to a new page
+- **Node.js 22+** and `npm`
 
-## It should automatically run so all you have to do is click public on the popup. If it does not follow the steps below. Then go below these two pictures to find how to access the site.
+### Quick Start
 
-In the terminal area, type `node .`
-![image](https://github.com/user-attachments/assets/ef75f5f1-e551-4332-8e60-7e4c8a2b563f)
-Click enter, you should see a popup on the bottom right
-![image](https://github.com/user-attachments/assets/7ebef636-6cde-474e-9ccc-b93f32906fe3)
-Click Make Public.
+```bash
+# 1. Install dependencies
+npm install
 
-Finally, Go to ports and click on the link.
+# 2. Start in development mode (serves directly from static/)
+npm run dev
 
-![image](https://github.com/user-attachments/assets/38b12552-aedb-442e-93c9-d2cda4904e49)
+# Or build the production bundle and start the server
+npm run serve
+```
 
-### Deploy to a VPS
+Then open **http://localhost:8080** in your browser.
 
-Instructions to deploy to a VPS can be found on the wiki, or <a href='https://github.com/55gms/55GMS/wiki'>here</a>
+---
 
-## Stats
+## Scripts & Testing
 
-![Alt](https://repobeats.axiom.co/api/embed/aa0d492e7df85dd81f1e15509991745130be77cd.svg "Repobeats analytics image")
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the standalone proxy server (uses `dist/current/static` if built, otherwise `static/`) |
+| `npm run dev` | Start the server directly from unminified `static/` sources |
+| `npm run build` | Build and version static assets into `dist/current/static` |
+| `npm run serve` | Build static assets and start the server |
+| `npm test` | Run the proxy runtime, integrity, and HTTP performance unit tests |
+| `npm run smoke` | Boot the server and verify `/`, `/b`, `/embed.html`, local vendor bundles, Wisp WebSocket upgrade, legacy redirects, and zero ads |
 
-## Credits
+---
 
-- [Interstellar](https://github.com/UseInterstellar/Interstellar) - Some of the proxy code and nav
-- [3kh0](https://gitlab.com/3kh0/3kh0-assets) - Some of games src
+## Keyboard Shortcuts
 
-### Contributors
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+T` / `⌘T` | New tab |
+| `Ctrl+Shift+T` / `⇧⌘T` | Reopen closed tab |
+| `Ctrl+W` / `⌘W` | Close active tab |
+| `Ctrl+L` / `⌘L` | Focus address/search bar |
+| `Ctrl+R` / `⌘R` or `F5` | Reload active tab |
+| `Ctrl+Tab` / `Ctrl+Shift+Tab` | Cycle through tabs |
+| `Ctrl+1` .. `Ctrl+9` | Switch to tab 1..8 or last tab (`9`) |
+| `Alt+Left` / `Alt+Right` | Navigate Back / Forward |
 
-[![Contributors](https://contrib.rocks/image?repo=55gms/55GMS)](https://github.com/55gms/55GMS/graphs/contributors)
+---
+
+## Environment Variables (Optional)
+
+No `.env` file is required. Optional variables:
+
+- `PORT` — HTTP & WebSocket listen port (default: `8080`)
+- `HOST` — Listen address (default: `0.0.0.0`)
+- `STATIC_ROOT` — Override the static directory (`static` or `dist/current/static`)
+- `WISP_SERVER` — Set to `external` only if an external Wisp server (such as `epoxy-server` behind a reverse proxy) handles `/api/live/` and `/wisp/`

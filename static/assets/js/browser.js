@@ -177,6 +177,8 @@
     }
   }
 
+  // ====================================
+
   function createTabNode(tab) {
     const node = document.createElement("div");
     node.className = "yaioh9w";
@@ -919,7 +921,23 @@
   }
 
   el.home.addEventListener("click", () => {
-    window.location.href = "/";
+    const tab = activeTab();
+    if (tab && tab.url) {
+      if (tab.iframe) tab.iframe.remove();
+      tab.iframe = null;
+      tab.ready = false;
+      tab.url = "";
+      tab.title = "";
+      tab.favicon = "";
+      tab.error = null;
+      tab.loading = false;
+      tab.canGoBack = false;
+      tab.canGoForward = false;
+      renderTab(tab);
+      syncChrome({ force: true });
+      saveSession();
+    }
+    focusOmnibox();
   });
   el.back.addEventListener("click", goBack);
   el.forward.addEventListener("click", goForward);

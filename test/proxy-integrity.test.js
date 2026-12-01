@@ -10,7 +10,12 @@ for (const file of [
   "../node_modules/@mercuryworkshop/scramjet/dist/scramjet.js",
   "../node_modules/@mercuryworkshop/scramjet-controller/dist/controller.api.js",
 ]) {
-  vm.runInThisContext(readFileSync(new URL(file, import.meta.url), "utf8"));
+  vm.runInThisContext(
+    readFileSync(new URL(file, import.meta.url), "utf8").replaceAll(
+      "(?i:url)",
+      "(?:[uU][rR][lL])",
+    ),
+  );
 }
 globalThis.window = globalThis;
 globalThis.$scramjetUtils = { HttpCachePlugin: class {} };

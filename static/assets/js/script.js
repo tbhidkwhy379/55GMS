@@ -1,25 +1,6 @@
-function script(text) {
-  console.log(
-    "%cScript Injection",
-    "color: cyan; font-weight: 600; background: black; padding: 0 5px; border-radius: 5px",
-    text,
-  );
-}
-
-// Account, save, chat and billing answers under /api must come from the
-// server. It sends no-store, but a Bunny pull zone (*.b-cdn.net) with a
-// cache-time override ignores that and hands one visitor's /api/me or chat
-// list to the next. A query string of its own makes every GET a cache miss
-// there, and cache: "no-store" keeps the browser's cache out of it too.
-// POSTs (login, saves, uploads) are never cached, so they pass as they are.
-//
-// Every /api request also carries the session the login handed back
-// ("gms-session"), as Bunny pull zones strip the session cookie. A renewed
-// one comes back in the same header.
 (function freshApiRequests() {
   const nativeFetch = window.fetch;
   if (typeof nativeFetch !== "function") return;
-  // The same for every visitor, so caching them is fine.
   const shared = /^\/api\/(music|autocomplete)(\/|$)/;
   let count = 0;
 
@@ -40,31 +21,14 @@ function script(text) {
             "_",
             Date.now().toString(36) + (count++).toString(36),
           );
-          // Absolute: a page with a <base> elsewhere (the game pages under
-          // /misc/) would resolve a bare path against that instead.
           input = url.href;
           init = Object.assign({}, init, { cache: "no-store" });
-        }
-        const session = ours && localStorage.getItem("gms-session");
-        if (session) {
-          const headers = new Headers((init && init.headers) || undefined);
-          if (!headers.has("X-GMS-Session"))
-            headers.set("X-GMS-Session", session);
-          init = Object.assign({}, init, { headers });
         }
       }
     } catch (error) {
       // Anything unexpected goes through untouched.
     }
-    const request = nativeFetch.call(window, input, init);
-    if (!ours) return request;
-    return request.then((response) => {
-      try {
-        const renewed = response.headers.get("X-GMS-Session");
-        if (renewed) localStorage.setItem("gms-session", renewed);
-      } catch (error) {}
-      return response;
-    });
+    return nativeFetch.call(window, input, init);
   };
 })();
 
@@ -87,70 +51,6 @@ function script(text) {
   document.documentElement.dataset.theme = theme;
 })();
 
-// ====================================
-// SCRIPT INJECTION
-// ====================================
-const newScript = document.createElement("script");
-newScript.setAttribute(
-  "src",
-  "https://www.googletagmanager.com/gtag/js?id=G-N0LG27M8L8",
-);
-// Signals sent with every event, registered in GA as event-scoped custom
-// dimensions, so bot traffic can be split out of reports. They only label
-// traffic; nothing is filtered out. They go on config, as GA4 drops custom
-// parameters given to gtag('set').
-function botSignals() {
-  const ua = navigator.userAgent || "";
-  let automation = "none";
-  if (navigator.webdriver) automation = "webdriver";
-  else if (
-    /headless|phantomjs|puppeteer|playwright|selenium|bot|crawl|spider/i.test(
-      ua,
-    )
-  )
-    automation = "bot_ua";
-  else if (!navigator.languages || !navigator.languages.length)
-    automation = "no_languages";
-  let framed = "no";
-  try {
-    if (window.top !== window.self) framed = "yes";
-  } catch {
-    framed = "yes";
-  }
-  return {
-    automation,
-    signed_in: localStorage.getItem("uuid") ? "yes" : "no",
-    framed,
-  };
-}
-const inlinegascript = document.createElement("script");
-inlinegascript.innerHTML = `window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-N0LG27M8L8', ${JSON.stringify(botSignals())});`;
-document.head.append(newScript, inlinegascript);
-script("Injected script 1/3");
-
-// One "game_play" event per game opened, so Google Analytics can rank games by
-// name. Game pages send it on load; games.js sends it for proxied games.
-function trackGamePlay(name, type) {
-  const gameName = String(name || "").trim();
-  if (!gameName || typeof gtag !== "function") return;
-  gtag("event", "game_play", {
-    game_name: gameName.slice(0, 100),
-    game_type: type,
-  });
-}
-
-if (location.pathname.startsWith("/misc/play/")) {
-  document.addEventListener("DOMContentLoaded", () => {
-    const title = document.querySelector("#gameframe .titletext");
-    if (title) trackGamePlay(title.textContent, "hosted");
-  });
-}
-
-script("Injected script 2/3 (USE AN AD BLOCKER PLEASE)");
-
 var tab = localStorage.getItem("tab");
 if (tab) {
   try {
@@ -167,224 +67,13 @@ if (tabData.title) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Set the Tab icon if saved tab data is there
   if (tabData.icon) {
     var iconLink = document.querySelector('link[rel="icon"]');
     if (iconLink) {
       iconLink.href = tabData.icon;
-    } else {
-      console.warn('No link element with rel="icon" found');
     }
   }
 });
-
-// ====================================
-// ADS (premium accounts choose theirs in settings)
-// ====================================
-// The flag is "true" from login or "1" from the account page.
-function hasPremium() {
-  const premium = localStorage.getItem("premium");
-  return premium === "true" || premium === "1";
-}
-
-// True when the site is opened through a GitHub Codespace's forwarded port.
-function inCodespace() {
-  return /\.(app\.github\.dev|githubpreview\.dev)$/.test(
-    window.location.hostname,
-  );
-}
-
-// Which ad sources this visitor gets. Everyone without premium gets all of
-// them; premium accounts get none until they turn ads on in settings, then
-// whichever sources they picked there (stored in "adPrefs"). A Codespace
-// shows none at all.
-function adChoices() {
-  if (inCodespace()) return { partner: false, adsense: false, banners: false };
-  if (!hasPremium()) return { partner: true, adsense: true, banners: true };
-
-  let prefs = null;
-  try {
-    prefs = JSON.parse(localStorage.getItem("adPrefs"));
-  } catch (error) {
-    prefs = null;
-  }
-  if (!prefs || !prefs.enabled) {
-    return { partner: false, adsense: false, banners: false };
-  }
-  return {
-    partner: prefs.partner !== false,
-    adsense: prefs.adsense !== false,
-    banners: prefs.banners !== false,
-  };
-}
-
-function whenDomReady(callback) {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", callback);
-  } else {
-    callback();
-  }
-}
-
-(function loadAds() {
-  const ads = adChoices();
-
-  if (!ads.banners) {
-    // The slots are in the page markup, so hide them here. (Game pages make
-    // theirs in game-page.js, which leaves them out.)
-    const hideAds = document.createElement("style");
-    hideAds.textContent =
-      "#adleft, #adright, .bottom-addisplay, .ad-box, .site-ad, .site-ad-rail { display: none !important; }";
-    document.head.append(hideAds);
-  }
-
-  // Play pages (/misc/play/) also load ads.js for the rewarded ads a game
-  // asks for through its frame (iframe[data-gms-game]). Those are the
-  // player's choice, so they stay on for everyone, Premium included, and
-  // the banners stay off for whoever turned them off. A Codespace gets none.
-  const onPlayPage = window.location.pathname.startsWith("/misc/play/");
-  const rewarded = onPlayPage && !inCodespace();
-
-  if (ads.banners || rewarded) {
-    whenDomReady(() => {
-      // 55GMS Ads are served from this origin (/_ads), so they work on every
-      // domain. Game pages get their slots from game-page.js. The other pages
-      // carry theirs in the markup (.site-ad and .site-ad-rail). One the
-      // stylesheet hides at this screen size is removed, so no ad is
-      // requested for a slot nobody can see.
-      document.querySelectorAll(".site-ad, .site-ad-rail").forEach((ad) => {
-        if (getComputedStyle(ad).display === "none") ad.remove();
-      });
-      if (!ads.banners) {
-        // ads.js fills whatever carries the attribute, hidden or not.
-        document
-          .querySelectorAll("[data-55gms-ad]")
-          .forEach((slot) => slot.removeAttribute("data-55gms-ad"));
-      }
-      if (!rewarded && !document.querySelector("[data-55gms-ad]")) return;
-
-      const adsScript = document.createElement("script");
-      adsScript.async = true;
-      adsScript.src =
-        "https://cdn.jsdelivr.net/gh/55gms/gms-ads@1.3.1/embed/dist/ads.min.js";
-      adsScript.integrity =
-        "sha384-f12KQdlwgK172JE1uWiVonIk3roy34gOCWwRtns72oA96Fi3ZpUMIKZzk24NYPhF";
-      adsScript.crossOrigin = "anonymous";
-      // Google is not approved on Bunny pull zones, and the server cannot tell
-      // them from 55gms.com, so they ask for campaign ads only (utils/ads.js).
-      if (/\.b-cdn\.net$/i.test(window.location.hostname)) {
-        adsScript.setAttribute("data-endpoint", "/_ads/no-google");
-      }
-      // Video and rewarded calls go under /api, where the session reaches
-      // the edge, so it can tell a Premium account (utils/ads.js): the
-      // cookie, or on Bunny pull zones the X-GMS-Session header that
-      // freshApiRequests adds to every /api fetch, video.min.js's included.
-      adsScript.setAttribute("data-video-endpoint", "/api/_ads");
-      document.head.append(adsScript);
-    });
-  }
-
-  // The partner script runs only on the main pages (home, games, apps, media,
-  // settings, profile) and the game pages (/misc/play/). The game inside them
-  // (/misc/<game>/), the proxy pages (/b, /embed) and the rest of the site
-  // load this file too but don't get it.
-  const partnerPages = [
-    "/",
-    "/index",
-    "/g",
-    "/games",
-    "/a",
-    "/apps",
-    "/-",
-    "/m",
-    "/media",
-    "/s",
-    "/settings",
-    "/profile",
-    "/account",
-  ];
-  const pagePath =
-    window.location.pathname.replace(/\.html$/, "").replace(/(.)\/+$/, "$1") ||
-    "/";
-  const onPartnerPage =
-    partnerPages.includes(pagePath) ||
-    window.location.pathname.startsWith("/misc/play/");
-
-  if (ads.partner && onPartnerPage) {
-    whenDomReady(() => {
-      const partnerScript = document.createElement("script");
-      partnerScript.src =
-        "https://cdn.jsdelivr.net/gh/docklib/partners@master/partner-7a44b4ab.js?v=1";
-      document.body.append(partnerScript);
-    });
-  }
-
-  if (ads.adsense) {
-    fetch("/assets/json/ads.json")
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.domains.includes(window.location.hostname)) {
-          const adscipterz92 = document.createElement("script");
-          adscipterz92.setAttribute("async", "");
-          adscipterz92.setAttribute(
-            "src",
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6700774525685317",
-          );
-          adscipterz92.setAttribute("crossorigin", "anonymous");
-          document.head.append(adscipterz92);
-          script("Injected script 3/3 (Adsense)");
-        } else {
-          console.log("Skipping Adsense Injection for this domain.");
-        }
-      });
-  }
-
-  if (!ads.partner && !ads.adsense && !ads.banners) {
-    script(
-      inCodespace()
-        ? "Codespace, skipping ads"
-        : "Premium account, skipping ads",
-    );
-  }
-})();
-
-// Per-game cloud saves: on site pages, a signed-in browser syncs saves that
-// were waiting (a closed tab, a lost connection) in the background, once the
-// page has settled. Play pages and the profile page load the engine
-// themselves, and game documents have their own agent.
-(function startCloudSaves() {
-  if (window.GMSSaves || window.__gmsSaveAgent) return;
-  if (location.pathname.startsWith("/misc/")) return;
-  if (!localStorage.getItem("uuid")) return;
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      if (window.GMSSaves) return window.GMSSaves.background();
-      const script = document.createElement("script");
-      script.src = "/assets/js/cloud-saves.js?v=10";
-      script.async = true;
-      script.onload = () => window.GMSSaves?.background();
-      document.head.appendChild(script);
-    }, 2000);
-  });
-})();
-
-// Keep the stored flag in step with the server, so a grant or revoke from
-// /admin applies on the next page load.
-(function refreshPremium() {
-  const uuid = localStorage.getItem("uuid");
-  if (!uuid) return;
-
-  fetch("/api/checkPremium", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ uuid }),
-  })
-    .then((response) => (response.ok ? response.json() : null))
-    .then((data) => {
-      if (data) localStorage.setItem("premium", Boolean(data.premium));
-    })
-    .catch(() => {});
-})();
 
 var panicKey = localStorage.getItem("panicKey") || "`";
 var panicLink = localStorage.getItem("PanicLink") || "https://google.com";
@@ -434,7 +123,6 @@ if (blankerCheck === "true") {
   }
 }
 
-// Notification functions
 function formatTime(date) {
   return date.toLocaleTimeString("en-US", {
     hour: "2-digit",
