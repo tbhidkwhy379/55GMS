@@ -298,6 +298,9 @@ function proxyPage() {
     addEventListener(type, callback) {
       handlers[type] = callback;
     },
+    setInterval: () => 0,
+    clearInterval: () => {},
+    HTMLImageElement: class {},
     setTimeout(callback) {
       const id = ++nextTimer;
       timers.set(id, callback);

@@ -285,6 +285,12 @@ async function realBundles() {
     const file = proxyAssetFiles[`/assets/lib/vendor-${name}.js`];
     vm.runInContext(await readFile(file, "utf8"), context, { filename: file });
   }
+  context.$scramjet = context.$jet;
+  context.$scramjet.ScramjetHeaders = context.$jet.JetHeaders;
+  context.$scramjetController = context.$jetController;
+  context.$scramjetController.assertRuntimeScramjetVersion =
+    context.$jetController.assertRuntimeJetVersion;
+  context.$scramjetUtils = context.$jetUtils;
   context.window = context;
   vm.runInContext(runtimeSource, context);
   return context;
