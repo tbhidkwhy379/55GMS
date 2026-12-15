@@ -2,13 +2,6 @@
 <html lang="en-us">
   <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="space-waves"
-    data-compat="poki"
-  ></script>
     <meta charset="utf-8">
 <script src="/assets/js/loader-ui.js?v=5gz9swuael"></script>
 <script src="/assets/js/game-loader.js?v=5gz9swuael" data-title="Space Waves"></script>
@@ -19,6 +12,7 @@
   GameLoader.expect(22827148);
 </script>
 <script src="/assets/js/game-parts.js?v=3"></script>
+<script src="/assets/js/sdks/poki-sdk.js"></script>
 <base href="https://cdn.jsdelivr.net/gh/55gms/assets@82c086bd017fffe6f25feed81af64954a45db8b4/misc/space-waves/">
 <script>
   GameParts.serve({
@@ -33,8 +27,7 @@
     <!-- Pizza Edition: shared rewarded-ad SDK shim (games.pizzaedition.com/scripts/sdk.js).
          Loaded up front, same as every other self-hosted game on this site, so
          window.PokiSDK exists before the game calls into it below. -->
-    <script src="poki-sdk.js"></script>
-  </head>
+    </head>
   <body class="noselect">
     <div id="unity-container">
       <canvas id="unity-canvas"></canvas>

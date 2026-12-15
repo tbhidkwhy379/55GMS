@@ -2,13 +2,6 @@
 <html lang="en">
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="escape-road-3"
-    data-compat="crazygames"
-  ></script>
     <meta charset="UTF-8">
 <script src="/assets/js/loader-ui.js?v=5gz9swuael"></script>
 <script src="/assets/js/game-loader.js?v=5gz9swuael" data-title="Escape Road 3"></script>
@@ -61,14 +54,10 @@
                     init: function () { return Promise.resolve(); },
                     ad: {
                         hasAdblock: function () { return Promise.resolve(false); },
-                        // A rewarded ad without 55GMS Ads' SDK (sdk.min.js, which
-                        // replaces this) fails, so no reward comes without an ad.
+                        // Rewarded ads are free: no ad is shown and the
+                        // reward is given straight away.
                         requestAd: function (type, callbacks) {
                             return Promise.resolve().then(function () {
-                                if (type === "rewarded") {
-                                    if (callbacks && callbacks.adError) callbacks.adError({ code: "unfilled", message: "unavailable" });
-                                    return;
-                                }
                                 if (callbacks && callbacks.adStarted) callbacks.adStarted();
                                 if (callbacks && callbacks.adFinished) callbacks.adFinished();
                             });

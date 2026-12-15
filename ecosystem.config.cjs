@@ -12,7 +12,7 @@ const hasBuild = existsSync(path.join(__dirname, BUILT_STATIC));
 module.exports = {
   apps: [
     {
-      name: "55gms",
+      name: "reds-exploit-corner",
       script: "index.js",
       cwd: __dirname,
       exec_mode: "cluster",

@@ -5,7 +5,7 @@
 // the results so a blank or half-drawn game shows up too.
 //
 //   node scripts/sweep-games.js [--out <dir>] [--shard 1/6] [--only <regexp>]
-//                               [--site https://55gms.com] [--wait 45]
+//                               [--site https://example.com] [--wait 45]
 //
 // Writes <out>/results.jsonl (one line per game) and <out>/shots/*.jpg.
 // The "Game sweep" workflow runs it in shards on GitHub's runners.
@@ -19,7 +19,7 @@ const option = (name, fallback) => {
   return index >= 0 ? args[index + 1] : fallback;
 };
 const outDir = path.resolve(option("out", "sweep"));
-const site = option("site", "https://55gms.com");
+const site = option("site", process.env.SITE_URL || "http://localhost:8080");
 const waitMs = (Number(option("wait")) || 45) * 1000;
 const only = option("only") ? new RegExp(option("only")) : null;
 const [shard, shards] = option("shard", "1/1").split("/").map(Number);
@@ -69,10 +69,10 @@ const SKIP_ERROR = /Failed to (register|get) a ServiceWorker/;
 // analytics and portal SDKs; the addresses rips point blocked analytics at
 // (null.html?<url>, patch/json/null.json?<url>, __request_blocked__,
 // *.blocked.invalid); the Bros servers' region pings, which only the one
-// region the multiplayer server plays answers (55gms/multiplayer games/bros).
+// region the multiplayer server plays answers (games/bros).
 const IGNORE_URL = new RegExp(
   [
-    /cloudflareinsights|cdn-cgi\/rum|google-analytics|googletagmanager|doubleclick|googlesyndication|\/_ads\//,
+    /cloudflareinsights|cdn-cgi\/rum|google-analytics|googletagmanager|doubleclick|googlesyndication/,
     /poki\.(io|com)|gameanalytics|facebook|adinplay|cpmstar|crazygames|gamedistribution|imasdk|gamedock/,
     /amazon-adsystem|3lift|sharethrough|adkernel|iqzone|bluevoox|krushmedia|rtb-oveeo|crwdcntrl|pubmatic|syncingbridge/,
     /tunnl\.com|ngads\.com|ngfiles\.com|mochibot|playtomic|vntsm|atmtd|weborama|stpd\.cloud|fliplineads|agi\.armorgames/,

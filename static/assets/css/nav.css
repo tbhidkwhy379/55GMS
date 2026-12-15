@@ -86,24 +86,6 @@
   }
 }
 
-.navbar a[href="/chat"],
-.navbar a[href="/profile"] {
-  position: absolute;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  padding: 0;
-  place-items: center;
-}
-
-.navbar a[href="/chat"] {
-  right: 58px;
-}
-
-.navbar a[href="/profile"] {
-  right: 10px;
-}
-
 @media only screen and (max-width: 860px) {
   .navbar {
     display: grid;
@@ -114,12 +96,10 @@
     padding: 8px;
   }
 
-  /* Row 1: title, with chat/profile pinned to the right */
   .navbar a:first-child {
     position: static;
     grid-column: 1 / -1;
     max-width: none;
-    margin-right: 96px;
     padding: 0 8px;
     font-size: 18px;
     line-height: 42px;
@@ -129,24 +109,8 @@
     transform: none;
   }
 
-  .navbar a[href="/chat"],
-  .navbar a[href="/profile"] {
-    top: 8px;
-    width: 42px;
-    height: 42px;
-    font-size: 17px;
-  }
-
-  .navbar a[href="/chat"] {
-    right: 54px;
-  }
-
-  .navbar a[href="/profile"] {
-    right: 8px;
-  }
-
   /* Row 2: evenly spaced tabs, icon over label */
-  .navbar a:not(:first-child):not([href="/chat"]):not([href="/profile"]) {
+  .navbar a:not(:first-child) {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -161,17 +125,11 @@
     background: color-mix(in srgb, var(--site-text, #fff) 6%, transparent);
   }
 
-  .navbar a:not(:first-child):not([href="/chat"]):not([href="/profile"]) i {
+  .navbar a:not(:first-child) i {
     /* clip the &nbsp; inside the icon so the glyph centers */
     width: 1.25em;
     overflow: hidden;
     font-size: 17px;
-    white-space: nowrap;
-  }
-
-  .navbar a[href="/chat"] i {
-    width: 1.25em;
-    overflow: hidden;
     white-space: nowrap;
   }
 
@@ -181,7 +139,7 @@
 }
 
 @media only screen and (max-width: 340px) {
-  .navbar a:not(:first-child):not([href="/chat"]):not([href="/profile"]) {
+  .navbar a:not(:first-child) {
     font-size: 10px;
     letter-spacing: 0;
   }

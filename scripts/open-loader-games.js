@@ -41,7 +41,7 @@ for (const game of catalog) {
     );
   } else if (game.url?.startsWith("/misc/play/?")) {
     // Launcher link written out in full; its link is a folder or a path.
-    const parsed = new URL(game.url, "http://55gms.local");
+    const parsed = new URL(game.url, "http://localhost");
     const folder = (parsed.searchParams.get("link") || "")
       .replace(/^\/+/, "")
       .split(/[/?]/)[0];

@@ -4,7 +4,7 @@
 //
 // The sources are the renamed Scramjet build in TongSherbet/storage (sj/),
 // downloaded from the pinned commit below unless a directory holding the six
-// jet.* files is given. Each file is patched for 55GMS and written under its
+// jet.* files is given. Each file is patched for Reds Exploit Corner and written under its
 // neutral name; upload the output to lib/ in the 55gms/assets repo and point
 // CDN_BASE in static/assets/js/frame-runtime.js and static/sw.js at the new
 // commit. See docs/proxy-stack.md.

@@ -72,7 +72,7 @@ function watchPage(search, fetch) {
   }
   const events = {};
   const location = {
-    href: `https://55gms.test/misc/media/tv.html${search}`,
+    href: `https://reds.test/misc/media/tv.html${search}`,
     search,
   };
   const context = vm.createContext({
@@ -278,9 +278,9 @@ function proxyPage() {
     URL,
     Proxy,
     location: {
-      origin: "https://55gms.test",
+      origin: "https://reds.test",
       protocol: "https:",
-      host: "55gms.test",
+      host: "reds.test",
       hash: "#https://example.com/",
     },
     localStorage: {
@@ -349,7 +349,7 @@ test("navigation waits for the new controller handshake", async () => {
   page.init.resolve();
   await tick();
   assert.deepEqual(page.destinations, ["https://example.com/"]);
-  assert.deepEqual(page.endpoints, ["wss://55gms.test/api/live/"]);
+  assert.deepEqual(page.endpoints, ["wss://reds.test/api/live/"]);
   assert.equal(page.timers.size, 1);
 });
 

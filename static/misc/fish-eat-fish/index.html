@@ -2,14 +2,8 @@
 <html lang="en">
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="fish-eat-fish"
-    data-compat="poki"
-  ></script>
 <meta charset="utf-8">
+<script defer="defer" src="/assets/js/sdks/poki-sdk.js" onload="poki_sdk_loaded()"></script>
 <base href="https://cdn.jsdelivr.net/gh/55gms/assets@82c086bd017fffe6f25feed81af64954a45db8b4/misc/fish-eat-fish/">
 <script>
   // Images load from the CDN, so they need CORS before the game can use them in WebGL or read their pixels.
@@ -34,7 +28,6 @@
 <title>fish_eat_fish 4.0.0</title>
 <style type="text/css">body{position:fixed;margin:0;padding:0}.canvas-app-container{width:100%;height:100%;position:absolute;align-items:center;justify-content:center;overflow:hidden}.canvas-app-container:-webkit-full-screen{width:auto;height:auto}#canvas{outline:0;border:0;width:100%;vertical-align:bottom}#canvas-container{position:relative}canvas:active,canvas:focus{outline:0;border:0;ie-dummy:expression(this.hideFocus=true);-moz-outline-style:none}body,div{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;-khtml-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}body{background-color:#000;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol"}.canvas-app-progress{bottom:17%;color:#fff;font-size:150%;font-size:4vh;font-weight:700;line-height:1em;position:absolute;text-align:center;width:100%}.buttons-background{display:none}.canvas-app-container{background-color:#6ccdc9;background-image:url(images/loading_background.jpg);background-repeat:no-repeat;background-size:cover;overflow:visible}.canvas-app-canvas-container{background-repeat:no-repeat;background-position:center top 5%;background-size:40%;background-image:url(images/loading_logo_en.png);opacity:1;-webkit-transition:opacity .2s ease-in-out;-moz-transition:opacity .2s ease-in-out;transition:opacity .2s ease-in-out}body.lang-ru .canvas-app-canvas-container{background-image:url(images/loading_logo_ru.png)}.canvas-app-canvas{background-repeat:no-repeat;background-position:center bottom 3%;background-size:40%;background-image:url(images/loading_anim.gif)}.loading-fadeout .canvas-app-canvas-container{opacity:0}.loading-fadein-loaded .canvas-app-canvas-container{opacity:1}.loading-fadein-loaded .canvas-app-canvas{background-color:#022328;background-image:none}@media (min-width:1366px) and (min-resolution:72dpi),(min-width:640px) and (min-resolution:170dpi){.canvas-app-container{background-image:image-set(url("images/hd/loading_background.avif") type("image/avif"), url("images/loading_background.jpg") type("image/jpeg"))}.canvas-app-canvas-container{background-image:image-set(url("images/hd/loading_logo_en.avif") type("image/avif"), url("images/loading_logo_en.png") type("image/png"))}body.lang-ru .canvas-app-canvas-container{background-image:image-set(url("images/hd/loading_logo_ru.avif") type("image/avif"), url("images/loading_logo_ru.png") type("image/png"))}.canvas-app-canvas{background-image:url(images/hd/loading_anim.gif)}}</style>
 <meta name="robots" content="noindex">
-<script defer="defer" src="poki-sdk.js" onload="poki_sdk_loaded()"></script>
 </head>
 <body>
 <div id="app-container" class="canvas-app-container">

@@ -38,7 +38,7 @@ let temp;
 if (clone) {
   git(clone, "fetch", "--quiet", "origin", "main");
 } else {
-  temp = fs.mkdtempSync(path.join(os.tmpdir(), "55gms-assets-"));
+  temp = fs.mkdtempSync(path.join(os.tmpdir(), "game-assets-"));
   clone = path.join(temp, "assets");
   git(
     temp,

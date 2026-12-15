@@ -3,13 +3,6 @@
 
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="survival-race"
-    data-compat=""
-  ></script>
     <link rel="stylesheet" href="/assets/css/unity-cdn-loader.css?v=5gz9swuael">
     <script type="module" src="/assets/js/unity-cdn-loader.js?v=5gz9swuael"></script>
     <base href="https://cdn.jsdelivr.net/gh/55gms/assets@86dba3822eb145dd1780438a918249e111dc9cae/misc/survival-race/">
@@ -80,28 +73,17 @@
 
             function FullAdShow() { }
 
-            // 55GMS Ads: the reward comes only with an ad GMSAds (sdk.min.js) grants.
+            // Rewarded ads are free: no ad is shown and the reward is given
+            // straight away.
             function RewardedShow(id) {
                 const send = (method, arg) => {
                     if (!window.gameInstance) return;
                     if (arg === undefined) window.gameInstance.SendMessage("YandexGame", method);
                     else window.gameInstance.SendMessage("YandexGame", method, arg);
                 };
-                if (!window.GMSAds) return send("ErrorVideo");
-                let opened = false;
-                const onPause = () => {
-                    opened = true;
-                    send("OpenVideo");
-                };
-                GMSAds.on("pause", onPause);
-                GMSAds.showRewardedAd({ placement: "rewarded", rewardId: String(id) }).then((r) => {
-                    GMSAds.off("pause", onPause);
-                    if (r.rewardGranted) {
-                        if (!opened) send("OpenVideo");
-                        send("RewardVideo", id);
-                        send("CloseVideo");
-                    } else send(opened ? "CloseVideo" : "ErrorVideo");
-                });
+                send("OpenVideo");
+                send("RewardVideo", id);
+                send("CloseVideo");
             }
 
             function StickyAdActivity(show) { }

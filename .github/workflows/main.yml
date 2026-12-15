@@ -9,9 +9,8 @@ permissions:
 
 jobs:
   prettier:
-    # A pull request from a fork gets a read-only token whatever is asked for
-    # here, so the commit could never be pushed. Those are formatted by the
-    # tidy job in deploy.yml once they are merged.
+    # A pull request from a fork gets a read-only token, so the commit cannot
+    # be pushed from this workflow.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
 

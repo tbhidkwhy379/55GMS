@@ -2,15 +2,9 @@
 <html>
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="blumgi-splash"
-    data-compat="poki"
-  ></script>
     <meta charset="UTF-8">
 <script src="/assets/js/cdn-compat.js"></script>
+<script src="/assets/js/sdks/poki-sdk.js"></script>
 <base href="https://cdn.jsdelivr.net/gh/55gms/assets@82c086bd017fffe6f25feed81af64954a45db8b4/misc/blumgi-splash/">
 <script>
   // The game's files come from the CDN, another origin than this page.
@@ -79,7 +73,6 @@
 </head>
 <body>
 <div id="game-loader" style="position:fixed;inset:0;background:#4ECDC4;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;opacity:1;"><div style="width:200px;height:8px;background:rgba(255,255,255,0.3);border-radius:4px;overflow:hidden;"><div id="loader-bar" style="width:0%;height:100%;background:#fff;border-radius:4px;transition:width 0.1s ease-out;"></div></div><div id="loader-percent" style="margin-top:12px;color:#fff;font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:500;">0%</div></div>
-    <script src="poki-sdk.js"></script>
     <canvas id="game"></canvas>
     <!-- Poly-decomp for concave polygon support -->
     <script src="./poly-decomp.min.js"></script>

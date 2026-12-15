@@ -1,6 +1,6 @@
 # Unity games and GameLoader
 
-Every Unity game in 55GMS shows the shared loading screen (55GMS badge, game title, MB progress bar). It is driven by `window.GameLoader`, defined in `static/assets/js/game-loader.js`. Read that file's comments if anything here is unclear; it is the source of truth.
+Every Unity game in Reds Exploit Corner shows the shared loading screen (Reds Exploit Corner badge, game title, MB progress bar). It is driven by `window.GameLoader`, defined in `static/assets/js/game-loader.js`. Read that file's comments if anything here is unclear; it is the source of truth.
 
 ## The two tags
 

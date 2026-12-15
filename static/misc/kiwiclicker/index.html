@@ -2,16 +2,10 @@
 
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="kiwiclicker"
-    data-compat="poki"
-  ></script>
     <link rel="stylesheet" href="/assets/css/unity-cdn-loader.css?v=5gz9swuael">
     <script type="module" src="/assets/js/unity-cdn-loader.js?v=5gz9swuael"></script>
-    <base href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/kiwiclicker/">
+    <script src="/assets/js/sdks/poki-sdk.js"></script>
+<base href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/kiwiclicker/">
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 
@@ -47,7 +41,41 @@
             "metadata": { "poki_template_version": 1, "background_color": "#231F20", "code_filename": "KiwiCurrent.wasm", "company_name": "Beanut Butter", "data_filename": "KiwiCurrent.data", "development_player": "false", "framework_filename": "KiwiCurrent.framework.js", "height": "720", "loader_filename": "KiwiCurrent.loader.js", "product_name": "Kiwi Clicker", "product_version": "1.0", "splash_screen_style": "Dark", "total_memory": "33554432", "unity_version": "2020.3.29f1", "use_data_caching": "false", "use_threads": "false", "use_wasm": "true", "use_webgl_1_0": "true", "use_webgl_2_0": "true", "width": "1280" }
         };
     </script>
-<script src="master-loader.js"></script>
+<script>
+// Loads a Poki-template game's Unity loader after the site's Poki stub. It
+// replaces the CDN master-loader so the game never loads the CDN ad SDK.
+(() => {
+  const current = document.currentScript;
+  const rootRel = "";
+  const config = window.config;
+  const loaders = {
+    unity: "unity.js",
+    "unity-beta": "unity-beta.js",
+    "unity-2020": "unity-2020.js",
+  };
+  const loader = loaders[config?.loader];
+  if (!loader) return;
+  if (config && !config.unityWebglLoaderUrl) {
+    const [year, minor] = String(config.unityVersion || "").split(".");
+    let prefix = "";
+    if (rootRel.startsWith("patch/js/")) prefix = "patch/js/";
+    else if (rootRel.startsWith("patch/sdkv3/")) prefix = "patch/sdkv3/";
+    else if (rootRel.startsWith("loaders/")) prefix = "loaders/v3/";
+    else if (rootRel.startsWith("poki/")) prefix = "/scripts/loaders/v3/";
+    if (prefix) {
+      config.unityWebglLoaderUrl =
+        prefix +
+        (year === "2019" && minor
+          ? `UnityLoader.2019.${minor}.js`
+          : "UnityLoader.js");
+    }
+  }
+  const base = new URL(document.baseURI);
+  const script = document.createElement("script");
+  script.src = new URL(rootRel + loader, base).href;
+  document.body.appendChild(script);
+})();
+</script>
     </template>
 </body>
 

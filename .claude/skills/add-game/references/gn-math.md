@@ -39,4 +39,4 @@ Never point the base at the `html` repository just because the page came from th
 
 ## Commits
 
-Same as SKILL.md: at most one commit per repo per turn. The fetched and cleaned page, the base decision, cover, catalog entry and Unity loader all go in the single 55GMS commit (the cover in the assets commit when there is one). Many GN-Math Unity ports ship their own chunk downloader, which is path B in `unity-loader.md`.
+Same as SKILL.md: at most one commit per repo per turn. The fetched and cleaned page, the base decision, cover, catalog entry and Unity loader all go in the single Reds Exploit Corner commit (the cover in the assets commit when there is one). Many GN-Math Unity ports ship their own chunk downloader, which is path B in `unity-loader.md`.

@@ -3,13 +3,6 @@
 
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="redvsbluez"
-    data-compat=""
-  ></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
     <title>BlueVSRed</title>
@@ -186,28 +179,17 @@
             console.log("[no-ads] Fullscreen ad suppressed");
             if (myGameInstance) myGameInstance.SendMessage('YandexGame', 'CloseFullAd', 'true');
         }
-        // 55GMS Ads: the reward comes only with an ad GMSAds (sdk.min.js) grants.
+        // Rewarded ads are free: no ad is shown and the reward is given
+        // straight away.
         function RewardedShow(id) {
             const send = (method, arg) => {
                 if (!myGameInstance) return;
                 if (arg === undefined) myGameInstance.SendMessage("YandexGame", method);
                 else myGameInstance.SendMessage("YandexGame", method, arg);
             };
-            if (!window.GMSAds) return send("ErrorVideo");
-            let opened = false;
-            const onPause = () => {
-                opened = true;
-                send("OpenVideo");
-            };
-            GMSAds.on("pause", onPause);
-            GMSAds.showRewardedAd({ placement: "rewarded", rewardId: String(id) }).then((r) => {
-                GMSAds.off("pause", onPause);
-                if (r.rewardGranted) {
-                    if (!opened) send("OpenVideo");
-                    send("RewardVideo", id);
-                    send("CloseVideo");
-                } else send(opened ? "CloseVideo" : "ErrorVideo");
-            });
+            send("OpenVideo");
+            send("RewardVideo", id);
+            send("CloseVideo");
         }
         function StickyAdActivity(show) { console.log("[no-ads] Sticky banner suppressed", show); }
 

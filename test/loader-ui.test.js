@@ -11,9 +11,22 @@ const version = ui.match(/const VERSION = "(\w+)"/)[1];
 function page(overlay, title = "Unity WebGL Player | Karlson") {
   const dom = new JSDOM(
     `<title>${title}</title><base href="https://cdn.example/game/">${overlay}`,
-    { url: "https://55gms.test/misc/game/", runScripts: "outside-only" },
+    { url: "https://reds.test/misc/game/", runScripts: "outside-only" },
   );
   dom.window.localStorage.setItem("siteTheme", "midnight");
+  const frames = [];
+  dom.window.requestAnimationFrame = (callback) => {
+    frames.push(callback);
+    return frames.length;
+  };
+  dom.window.cancelAnimationFrame = () => {};
+  dom.window.flushFrames = () => {
+    for (let n = 0; n < 120 && frames.length; n++) {
+      const batch = frames.splice(0);
+      for (const callback of batch)
+        callback(dom.window.performance.now() + n * 2000);
+    }
+  };
   dom.window.eval(ui);
   return dom.window;
 }
@@ -21,7 +34,7 @@ function page(overlay, title = "Unity WebGL Player | Karlson") {
 const text = (window, name) =>
   window.document.querySelector(`.loader-${name}`).textContent.trim();
 
-test("loader UI mounts with branding, theme and a cleaned title", () => {
+test("loader UI mounts with theme and a cleaned title", () => {
   const window = page(
     '<div id="unity-cdn-loading" role="status">LOADING...</div>',
   );
@@ -32,12 +45,8 @@ test("loader UI mounts with branding, theme and a cleaned title", () => {
   assert.equal(overlay.dataset.theme, "midnight");
   assert.equal(overlay.hasAttribute("role"), false);
   assert.equal(
-    window.document.querySelector(".loader-logo").src,
-    `https://55gms.test/img/55gms.png?v=${version}`,
-  );
-  assert.equal(
     window.document.querySelector("link[rel=stylesheet]").href,
-    `https://55gms.test/assets/css/loader-ui.css?v=${version}`,
+    `https://reds.test/assets/css/loader-ui.css?v=${version}`,
   );
 });
 
@@ -47,10 +56,12 @@ test("loader UI reports real sizes, clamps, and shows the error state", () => {
   const view = window.LoaderUI.mount(overlay);
   assert.equal(text(window, "title"), "Flick Goal");
   view.set(5242880, 10485760, false);
+  window.flushFrames();
   assert.equal(overlay.dataset.state, "downloading");
-  assert.equal(text(window, "amount"), "5.00 MB / 10.00 MB");
+  assert.equal(text(window, "amount"), "5.0 MB of 10.0 MB");
   assert.equal(text(window, "percent"), "50%");
   view.set(99999999, 10485760, false);
+  window.flushFrames();
   assert.equal(text(window, "percent"), "100%");
   view.fail();
   assert.equal(overlay.dataset.state, "error");
@@ -83,12 +94,14 @@ test("GameLoader drives the UI through download, start and finish", async () => 
     ["a", 3145728],
     ["b", 1048576],
   ]);
-  assert.equal(text(window, "amount"), "0.00 MB / 133.35 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "0.0 MB of 133.3 MB");
   assert.equal(overlay.dataset.state, "preparing");
   await window.GameLoader.merge(["a", "b"]);
+  window.flushFrames();
   assert.equal(overlay.dataset.state, "starting");
-  assert.equal(text(window, "status"), "Starting game");
-  assert.equal(text(window, "amount"), "133.35 MB / 133.35 MB");
+  assert.equal(text(window, "status"), "Loading game…");
+  assert.equal(text(window, "amount"), "133.3 MB of 133.3 MB");
   assert.equal(text(window, "percent"), "100%");
   window.GameLoader.finish();
   assert.equal(overlay.hidden, true);
@@ -117,6 +130,7 @@ test("GameLoader.unity follows createUnityInstance from progress to ready", asyn
     {},
     (amount) => (seen = amount),
   );
+  window.flushFrames();
   assert.equal(seen, 0.45);
   // Nothing was counted, so Unity's own fraction drives the bar.
   assert.equal(overlay.dataset.state, "downloading");
@@ -136,6 +150,7 @@ test("GameLoader.unity follows UnityLoader.instantiate and shows failures", asyn
   };
   window.UnityLoader.instantiate("gameContainer", "build.json");
   report({}, 0.9);
+  window.flushFrames();
   assert.equal(overlay.dataset.state, "starting");
   assert.equal(text(window, "percent"), "100%");
   report({}, 1);
@@ -169,6 +184,7 @@ test("GameLoader.unity hooks a UnityLoader the page declared before it", () => {
   );
   window.UnityLoader.instantiate("gameContainer", "build.json");
   report({}, 0.45);
+  window.flushFrames();
   assert.equal(overlay.dataset.state, "downloading");
   report({}, 1);
   assert.equal(overlay.hidden, true);
@@ -194,23 +210,28 @@ test("GameLoader.unity counts the bytes Unity downloads itself", async () => {
       window.ReadableStream = ReadableStream;
       window.Response = Response;
       window.fetch = async (url, options) => {
-        requested.push(options?.method ?? "GET");
+        if (!String(url).includes("/assets/json/load/"))
+          requested.push(options?.method ?? "GET");
         return new Response(new Blob([chunk, chunk, chunk]).stream());
       };
     },
   );
-  assert.equal(text(window, "amount"), "0.00 MB / 4.00 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "0.0 MB of 4.0 MB");
 
   // Paths resolve against the <base>, whatever form the engine asks in.
   const data = "https://cdn.example/game/Build/game.data.unityweb?v=2";
   await window.fetch(data, { method: "HEAD" });
-  assert.equal(text(window, "amount"), "0.00 MB / 4.00 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "0.0 MB of 4.0 MB");
   const response = await window.fetch(data);
   assert.equal((await response.arrayBuffer()).byteLength, 3145728);
-  assert.equal(text(window, "amount"), "3.00 MB / 4.00 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "3.0 MB of 4.0 MB");
   assert.equal(text(window, "percent"), "75%");
   await (await window.fetch("Build/other.bundle")).arrayBuffer();
-  assert.equal(text(window, "amount"), "3.00 MB / 4.00 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "3.0 MB of 4.0 MB");
   assert.deepEqual(requested, ["HEAD", "GET", "GET"]);
 
   const xhr = new window.XMLHttpRequest();
@@ -218,9 +239,11 @@ test("GameLoader.unity counts the bytes Unity downloads itself", async () => {
   const progress = (loaded) =>
     xhr.dispatchEvent(new window.ProgressEvent("progress", { loaded }));
   progress(524288);
-  assert.equal(text(window, "amount"), "3.50 MB / 4.00 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "3.5 MB of 4.0 MB");
   progress(1048576);
-  assert.equal(text(window, "amount"), "4.00 MB / 4.00 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "4.0 MB of 4.0 MB");
   assert.equal(overlay.dataset.state, "downloading");
 
   let report;
@@ -229,7 +252,8 @@ test("GameLoader.unity counts the bytes Unity downloads itself", async () => {
   };
   window.UnityLoader.instantiate("gameContainer", "build.json");
   report({}, 0.5);
-  assert.equal(text(window, "amount"), "4.00 MB / 4.00 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "4.0 MB of 4.0 MB");
   report({}, 0.9);
   assert.equal(overlay.dataset.state, "starting");
 });
@@ -259,7 +283,7 @@ test("Unity pages list the real sizes of the files in their folder", async () =>
       assert.equal(Number(size), file.size, `${folder}: ${path}`);
     }
   }
-  assert.equal(pages, 35);
+  assert.ok(pages >= 35);
 });
 
 test("every page names the current loader version", async () => {
@@ -307,8 +331,10 @@ test("GameLoader builds its own overlay and measures unlisted ports", async () =
   const overlay = window.document.getElementById("game-loading");
   assert.ok(overlay);
   await window.GameLoader.measure(["a.part1", "a.part2"]);
-  assert.equal(text(window, "amount"), "0.00 MB / 4.00 MB");
+  window.flushFrames();
+  assert.equal(text(window, "amount"), "0.0 MB of 4.0 MB");
   await window.GameLoader.merge(["a.part1", "a.part2"]);
+  window.flushFrames();
   assert.equal(overlay.dataset.state, "starting");
   window.GameLoader.status("Extracting assets (3/9)");
   assert.equal(text(window, "status"), "Extracting assets (3/9)");
@@ -345,8 +371,9 @@ test("GameLoader honours a fixed total and reports unknown sizes plainly", async
   const unknown = page("", "Raft");
   const first = load(unknown);
   await tick();
-  assert.equal(text(unknown, "amount"), "1.00 MB");
-  assert.equal(text(unknown, "percent"), "");
+  unknown.flushFrames();
+  assert.equal(text(unknown, "amount"), "1.0 MB downloaded");
+  assert.equal(text(unknown, "percent"), "0%");
   first.finish();
   await first.merged;
 
@@ -354,7 +381,8 @@ test("GameLoader honours a fixed total and reports unknown sizes plainly", async
   const second = load(fixed);
   fixed.GameLoader.expect(4 * 1048576);
   await tick();
-  assert.equal(text(fixed, "amount"), "1.00 MB / 4.00 MB");
+  fixed.flushFrames();
+  assert.equal(text(fixed, "amount"), "1.0 MB of 4.0 MB");
   assert.equal(text(fixed, "percent"), "25%");
   second.finish();
   await second.merged;

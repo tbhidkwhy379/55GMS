@@ -214,7 +214,7 @@ test("root-relative site assets stay on the app origin under a CDN base", async 
     }
   }
   const environment = {
-    location: { origin: "https://55gms.com" },
+    location: { origin: "https://reds.test" },
     fetch: async (input) => {
       calls.push(input);
       return new Response("ok");
@@ -222,8 +222,8 @@ test("root-relative site assets stay on the app origin under a CDN base", async 
     XMLHttpRequest: XHR,
   };
   installAssetRoutes(new Map(), base, environment);
-  await environment.fetch("/assets/json/ads.json");
+  await environment.fetch("/assets/json/motd.json");
   new XHR().open("GET", "/api/user");
-  assert.equal(calls[0], "https://55gms.com/assets/json/ads.json");
-  assert.deepEqual(calls[1], ["GET", "https://55gms.com/api/user"]);
+  assert.equal(calls[0], "https://reds.test/assets/json/motd.json");
+  assert.deepEqual(calls[1], ["GET", "https://reds.test/api/user"]);
 });

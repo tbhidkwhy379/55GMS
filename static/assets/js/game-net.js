@@ -1,6 +1,6 @@
 // Sends a ripped game's own network traffic through this site's Wisp server
 // (/api/live/, the one the proxy uses), so a game whose files are served
-// from 55GMS still reaches its real multiplayer servers. The game needs no
+// from Reds Exploit Corner still reaches its real multiplayer servers. The game needs no
 // change: WebSocket, fetch and XMLHttpRequest calls to the hosts named below
 // open a Wisp stream from the server instead of a connection from the
 // browser. That gets past what stops them otherwise: a ws:// server on an
@@ -83,7 +83,7 @@
   // page's <base>) goes to that site, or stays in the game folder when it
   // starts with one of data-local's prefixes; a server on a subdomain of
   // this page's host ("2.<host>") becomes the same subdomain of that site.
-  const SITE_PATHS = /^\/(assets|api|misc|img|_ads)\//;
+  const SITE_PATHS = /^\/(assets|api|misc|img)\//;
   const remap = (url) => {
     if (!root || !url) return url;
     const base = new URL(document.baseURI);

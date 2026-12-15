@@ -2,14 +2,8 @@
 <html>
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="stickman-run"
-    data-compat="poki"
-  ></script>
     <meta charset="UTF-8">
+<script type="text/javascript" src="/assets/js/sdks/poki-sdk.js"></script>
 <base href="https://cdn.jsdelivr.net/gh/55gms/assets@82c086bd017fffe6f25feed81af64954a45db8b4/misc/stickman-run/">
 <script>
   // The game's files come from the CDN, another origin than this page.
@@ -73,10 +67,7 @@ if (location.protocol.substr(0, 4) === "file")
 </script>
 	
 	<script src="box2d.wasm.js"></script>
-    <script type="text/javascript" src="poki-sdk.js"></script>
-
-	
-	<noscript>
+    <noscript>
 		<div id="notSupportedWrap">
 			<h2 id="notSupportedTitle">This content requires JavaScript</h2>
 			<p class="notSupportedMessage">JavaScript appears to be disabled. Please enable it to view this content.</p>

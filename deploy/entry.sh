@@ -4,7 +4,7 @@
 # copy it there again when this file changes. See docs/deploy.md.
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/root/55gms}"
+APP_DIR="${APP_DIR:-/root/reds-exploit-corner}"
 STATE_DIR="${STATE_DIR:-/root/deploy}"
 LOG="$STATE_DIR/releases.log"
 
