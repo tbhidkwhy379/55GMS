@@ -3,20 +3,13 @@
 
 <head>
 	<script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="smashkarts"
-    data-compat=""
-  ></script>
 	<script src="/assets/js/loader-ui.js?v=5gz9swuael"></script>
 	<script src="/assets/js/game-loader.js?v=5gz9swuael" data-title="Smash Karts"></script>
 	<script>
-		// Smash Karts plays on Photon. Its name server is answered by the 55GMS
+		// Smash Karts plays on Photon. Its name server is answered by the Reds Exploit Corner
 		// multiplayer server (github.com/55gms/multiplayer) on this page's own host,
 		// which hands out its own master and game servers: rooms here for private
-		// games, and the official cloud for a PLAY that finds nobody on 55GMS.
+		// games, and the official cloud for a PLAY that finds nobody on Reds Exploit Corner.
 		(() => {
 			let base = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/mp`;
 			try {

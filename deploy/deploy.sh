@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys one commit of 55GMS in place. Run by deploy/entry.sh, never by hand
+# Deploys one commit of Reds Exploit Corner in place. Run by deploy/entry.sh, never by hand
 # from the working tree (the checkout would rewrite the running script).
 #
 # errexit is not relied on: bash ignores it inside functions called from an
@@ -7,7 +7,7 @@
 set -uo pipefail
 
 sha="${1:?usage: deploy.sh <sha>}"
-APP_DIR="${APP_DIR:-/root/55gms}"
+APP_DIR="${APP_DIR:-/root/reds-exploit-corner}"
 STATE_DIR="${STATE_DIR:-/root/deploy}"
 LIVE_PORT="${LIVE_PORT:-8080}"
 PREFLIGHT_PORT="${PREFLIGHT_PORT:-8099}"

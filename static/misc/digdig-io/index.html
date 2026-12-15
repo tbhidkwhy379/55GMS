@@ -2,16 +2,9 @@
 <html>
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="digdig-io"
-    data-compat=""
-  ></script>
 <meta charset="utf-8">
 <script>
-	// digdig.io plays on the 55GMS multiplayer server (github.com/55gms/multiplayer,
+	// digdig.io plays on the Reds Exploit Corner multiplayer server (github.com/55gms/multiplayer,
 	// games/digdig), which speaks the client's own protocol and keeps bots in every
 	// lobby. M28's server list (api.n.m28.io) and game servers (*.s.m28n.net) are
 	// both answered on this page's own host.
@@ -75,37 +68,10 @@
 		const nativeFetch = window.fetch;
 		window.fetch = (input, init) => nativeFetch(typeof input === "string" ? rewrite(input) : input, init);
 
-		// A 55GMS account stands in for the game's Discord login. Signed in to
-		// 55GMS, the page saves a game token as the game's own login before the
-		// game starts; the game sends it to the multiplayer server, which keeps
-		// gold and skins on the account (/api/digdig/*). Signed out, the login
-		// buttons (patched in client.js and client.wasm) open the 55GMS sign-in.
-		const LOGIN_KEY = "oauth2_data_DO_NOT_SHARE";
-		// what the game keeps: base64 of id, provider, token, display name (each
-		// NUL-ended), the expiry as a little-endian f64 (ms), and an avatar
-		const saveLogin = (a) => {
-			const enc = new TextEncoder();
-			const str = (t) => [...enc.encode(t), 0];
-			const time = new Uint8Array(new Float64Array([a.expires]).buffer);
-			const bytes = [...str(a.uuid), ...str("discord"), ...str(a.token), ...str(`@${a.handle}`), ...time, ...str("")];
-			localStorage.setItem(LOGIN_KEY, btoa(String.fromCharCode(...bytes)));
-		};
-		window.gmsAccountReady = (async () => {
-			let session = null;
-			try {
-				session = localStorage.getItem("gms-session");
-			} catch {}
-			try {
-				const response = await nativeFetch(`${location.origin}/api/digdig/token`, {
-					method: "POST",
-					credentials: "same-origin",
-					headers: session ? { "X-GMS-Session": session } : {},
-				});
-				if (response.ok) saveLogin(await response.json());
-				// signed out (or the feature is off): no login, so no stale one either
-				else if ([401, 409, 503].includes(response.status)) localStorage.removeItem(LOGIN_KEY);
-			} catch {}
-		})();
+		// Accounts are removed. Clear any old login this page stored.
+		try {
+			localStorage.removeItem("oauth2_data_DO_NOT_SHARE");
+		} catch {}
 		// Two things the client keeps in memory that no server message sets
 		// (addresses for this build of client.wasm): Tag's "You are a
 		// seeker/hider" banner shows only while byte 331776 + 10 is set, which
@@ -140,25 +106,8 @@
 			if (mode === "tag") heap[331776 + 10] = 1;
 			writeServerId(heap);
 		}, 250);
-		const goTop = (path) => {
-			let here = "/";
-			try {
-				here = window.top.location.pathname + window.top.location.search;
-			} catch {}
-			// Absolute: this page's <base> is the game's CDN folder.
-			const target = `${location.origin}${path}?next=${encodeURIComponent(here)}`;
-			try {
-				window.top.location.href = target;
-			} catch {
-				location.href = target;
-			}
-		};
-		window.gmsNavigate = (url) => {
-			if (/^https:\/\/discord\.com\/api\/oauth2\/authorize/.test(url)) goTop("/login");
-			else if (/^https:\/\/appleid\.apple\.com\//.test(url)) goTop("/signup");
-			else return url;
-			return "javascript:void 0";
-		};
+		// Login buttons have no account page; leave the game's own links alone.
+		window.gmsNavigate = (url) => url;
 	})();
 </script>
 <base href="https://cdn.jsdelivr.net/gh/55gms/assets@a8ab243ac6f5e696c094bfd8499b6f21e7fb7487/misc/digdig-io/" />
@@ -295,8 +244,6 @@ Module.canvas = document.getElementById("canvas");
 		return;
 	}
 	document.getElementById("canvas").style.display = "block";
-	// the game reads its saved login as it starts: wait for the 55GMS one
-	// (a few seconds at most)
 	var started = false;
 	function start() {
 		if (started) return;
@@ -307,8 +254,7 @@ Module.canvas = document.getElementById("canvas");
 		var node = document.getElementsByTagName('script')[0];
 		node.parentNode.insertBefore(gameScript, node);
 	}
-	setTimeout(start, 4000);
-	(window.gmsAccountReady || Promise.resolve()).then(start, start);
+	start();
 })(window, document);
 </script>
 </body>

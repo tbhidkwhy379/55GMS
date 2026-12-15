@@ -20,7 +20,6 @@ const ASSETS = [
   "static/assets/css/loader-ui.css",
   "static/assets/css/game-loader.css",
   "static/assets/css/unity-cdn-loader.css",
-  "static/img/55gms.png",
 ];
 const TAGGED =
   /(\/assets\/(?:js|css)\/(?:loader-ui|game-loader|unity-cdn-loader)\.(?:js|css))(?:\?v=\w+)?(?=["'])/g;

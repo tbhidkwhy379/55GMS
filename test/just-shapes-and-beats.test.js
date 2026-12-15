@@ -1,13 +1,31 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 
 const base = "https://cdn.jsdelivr.net/gh/web-ports/jsab@main/";
-const source = await readFile(
-  new URL("../static/misc/just-shapes-and-beats/load.js", import.meta.url),
-  "utf8",
+const local = new URL(
+  "../static/misc/just-shapes-and-beats/load.js",
+  import.meta.url,
 );
+let source;
+if (existsSync(local)) {
+  source = await readFile(local, "utf8");
+} else {
+  // The game file lives in the 55gms/assets repo, not this checkout.
+  const page = await readFile(
+    new URL("../static/misc/just-shapes-and-beats/index.html", import.meta.url),
+    "utf8",
+  );
+  const src = page.match(
+    /src="(https:\/\/cdn\.jsdelivr\.net\/gh\/55gms\/assets@[0-9a-f]{40}\/misc\/just-shapes-and-beats\/load\.js[^"]*)"/,
+  )?.[1];
+  assert.ok(src, "page must load the pinned just-shapes-and-beats load.js");
+  const response = await fetch(src);
+  assert.equal(response.status, 200);
+  source = await response.text();
+}
 
 // Runs load.js against stubs and returns what it handed UnityLoader.instantiate
 // along with the XMLHttpRequest class it patched.

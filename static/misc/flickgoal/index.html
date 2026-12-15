@@ -4,13 +4,6 @@
 
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="flickgoal"
-    data-compat="yandex"
-  ></script>
     <link rel="stylesheet" href="/assets/css/unity-cdn-loader.css?v=5gz9swuael">
     <script type="module" src="/assets/js/unity-cdn-loader.js?v=5gz9swuael"></script>
     <base href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/flickgoal/">
@@ -251,30 +244,13 @@
         }
 
         function RewardedShow(id) {
+            // Rewarded ads are free: no ad is shown and the reward is given
+            // straight away.
             try {
-                ysdk.adv.showRewardedVideo(
-                    {
-                        callbacks:
-                        {
-                            onOpen: () => {
-                                console.log('Opened Video Ad. Id: ' + id);
-                                myGameInstance.SendMessage('YandexGame', 'OpenVideo');
-                            },
-                            onClose: () => {
-                                console.log('Closed Video Ad. Id: ' + id);
-                                myGameInstance.SendMessage('YandexGame', 'CloseVideo');
-                                FocusGame();
-                            },
-                            onRewarded: () => {
-                                console.log('Reward Video Ad. Id: ' + id);
-                                myGameInstance.SendMessage('YandexGame', 'RewardVideo', id);
-                            },
-                            onError: (e) => {
-                                console.error('Error Video Ad. Id: ' + id, e);
-                                myGameInstance.SendMessage('YandexGame', 'ErrorVideo');
-                            }
-                        }
-                    });
+                myGameInstance.SendMessage('YandexGame', 'OpenVideo');
+                myGameInstance.SendMessage('YandexGame', 'RewardVideo', id);
+                myGameInstance.SendMessage('YandexGame', 'CloseVideo');
+                FocusGame();
             } catch (err) {
                 console.error('CRASH Rewarded Video Ad Show: ', err.message);
             }

@@ -9,4 +9,4 @@
 
 ## Reporting a Vulnerability
 
-Report a vulnerability <a href='https://github.com/55gms/55GMS/security/advisories/new'>here</a>
+Open a private security advisory on the GitHub repository, or contact the repo owner directly.

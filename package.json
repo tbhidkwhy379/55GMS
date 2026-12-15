@@ -1,7 +1,7 @@
 {
-  "name": "55gms",
+  "name": "reds-exploit-corner",
   "version": "2.0.1",
-  "description": "55gms game site",
+  "description": "Reds Exploit Corner game site",
   "type": "module",
   "main": "index.js",
   "scripts": {
@@ -20,29 +20,18 @@
     "@mercuryworkshop/scramjet-controller": "0.0.14",
     "@mercuryworkshop/scramjet-utils": "0.0.3",
     "@mercuryworkshop/wisp-js": "0.5.0",
-    "@socket.io/redis-adapter": "^8.3.0",
     "axios": "^1.20.0",
-    "bcryptjs": "^3.0.3",
     "compression": "^1.8.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.22.0",
-    "isomorphic-dompurify": "^2.26.0",
-    "pg": "^8.16.3",
-    "pg-hstore": "^2.3.4",
     "redis": "^5.12.1",
     "request-ip": "^3.3.0",
-    "sequelize": "^6.37.8",
-    "socket.io": "^4.8.1",
-    "stripe": "^23.0.0",
     "uuid": "^11.1.1"
   },
   "overrides": {
     "express": {
       "qs": "^6.16.0"
-    },
-    "sequelize": {
-      "uuid": "$uuid"
     }
   },
   "devDependencies": {

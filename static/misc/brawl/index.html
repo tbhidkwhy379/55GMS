@@ -2,13 +2,6 @@
 
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="brawl"
-    data-compat=""
-  ></script>
     <script src="/assets/js/loader-ui.js?v=5gz9swuael"></script>
     <script src="/assets/js/game-loader.js?v=5gz9swuael" data-title="Brawl Simulator 3D"></script>
     <!-- jsDelivr blocks this repo; GitHub serves it, but only as plain text,
@@ -487,25 +480,13 @@
 
 
             window.RewardedAdvShow = function (id) {
-                // 55GMS Ads: with no Yandex SDK here, the reward comes only
-                // with an ad GMSAds (sdk.min.js) grants.
+                // With no Yandex SDK here, the reward is free: no ad is
+                // shown and the reward is given straight away.
                 if (ysdk == null) {
-                    if (!window.GMSAds) return YG2Instance('ErrorRewardedAdv');
-                    let opened = false;
-                    const onPause = () => {
-                        opened = true;
-                        YG2Instance('OpenRewardedAdv');
-                    };
-                    GMSAds.on('pause', onPause);
-                    GMSAds.showRewardedAd({ placement: 'rewarded', rewardId: String(id) }).then((r) => {
-                        GMSAds.off('pause', onPause);
-                        if (r.rewardGranted) {
-                            if (!opened) YG2Instance('OpenRewardedAdv');
-                            YG2Instance('RewardAdv', id);
-                            YG2Instance('CloseRewardedAdv');
-                        } else YG2Instance(opened ? 'CloseRewardedAdv' : 'ErrorRewardedAdv');
-                        FocusGame();
-                    });
+                    YG2Instance('OpenRewardedAdv');
+                    YG2Instance('RewardAdv', id);
+                    YG2Instance('CloseRewardedAdv');
+                    FocusGame();
                     return;
                 }
                 try {

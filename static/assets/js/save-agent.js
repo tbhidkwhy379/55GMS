@@ -1,9 +1,8 @@
-// Cloud save agent. Runs first in every game document under /misc/ (see
-// scripts/add-save-agent.js) and records which localStorage keys and
-// IndexedDB records the game uses, so its cloud save holds that game's data
-// and nothing else. All games share this site's storage, so this is how one
-// game's save is told apart from another's. It never sends anything itself:
-// cloud-saves.js, on the page around the game, does the syncing.
+// Local save agent. Runs first in every game document under /misc/ and
+// records which localStorage keys and IndexedDB records the game uses, so
+// each game's data stays separate. All games share this site's storage, so
+// this is how one game's save is told apart from another's. It never sends
+// anything; saves stay in this browser.
 //
 // It must stay cheap (some games call getItem every frame) and must never
 // throw into a game. Copied into the build as it is (scripts/build/util.js).
@@ -11,6 +10,7 @@
   "use strict";
   if (window.__gmsSaveAgent) return;
 
+  // Local metadata index name, kept for existing browser saves.
   var DB_NAME = "gms-cloud-saves";
   var SITE_KEYS = {
     uuid: 1,
@@ -24,7 +24,7 @@
     PanicLink: 1,
     pokiMigrated: 1,
   };
-  // Must match isSiteStorageKey() in utils/saveRegistry.js.
+  // Site storage keys stay out of game save scans.
   var SITE_PATTERNS = [
     /^55gms/i,
     /^gms[-:._]/i,
@@ -42,7 +42,6 @@
     return false;
   }
 
-  // Must match gameIdFromLocation() in utils/saveRegistry.js.
   function gameIdFromLocation(pathname, search) {
     var decoded = String(pathname || "");
     try {
@@ -90,9 +89,7 @@
 
   // Games that would share storage with another game keep theirs under
   // names of their own: every localStorage key as "<game id>:<key>", and
-  // the databases in idb as "<game id>:<name>". The table and why each game
-  // is in it: RENAMED in scripts/build-save-registry.js, which writes it here.
-  // <renamed> Written by scripts/build-save-registry.js; do not edit.
+  // the databases in idb as "<game id>:<name>". RENAMED lists those games.
   var RENAMED = {
     archeryworldtour: {},
     asmallworldcup: { idb: ["_C2SaveStates", "localforage"] },
@@ -186,8 +183,8 @@
   // under its new name: the old name is never read for them again. "~<key>"
   // per key, "*" for all of them once the game cleared its storage.
   var SETTLED_KEY = "gms-renamed:" + gameId;
-  // Set by cloud-saves.js once it has copied the game's databases (and
-  // Poki's folder) to their new names; until then the game keeps the old.
+  // Set once the game's databases (and Poki's folder) use their new names;
+  // until then the game keeps the old names.
   var MOVED_KEY = "gms-renamed-idb:" + gameId;
   var FOLDER_KEY = "savegame_idbfs_hash";
   var moved = !(renamed && (renamed.idb || renamed.unityFolder));
@@ -209,8 +206,6 @@
   var changedByOthers = {};
   var dirty = false;
   var flushTimer = 0;
-  var notifyTimer = 0;
-  var engine = null;
 
   function claim(id, record) {
     if (pending[id]) return;
@@ -250,11 +245,6 @@
   function changed() {
     dirty = true;
     schedule();
-    if (notifyTimer) return;
-    notifyTimer = setTimeout(function () {
-      notifyTimer = 0;
-      tellEngine("change");
-    }, 1000);
   }
 
   function schedule() {
@@ -693,8 +683,8 @@
     };
   }
 
-  // A renamed game's databases, under their new names once cloud-saves.js
-  // has copied them there (moved). Only this document is covered: none of
+  // A renamed game's databases, under their new names once they are moved.
+  // Only this document is covered: none of
   // these games opens them from a Worker.
   if (renamed && renamed.idb && moved && window.IDBFactory) {
     var databases = {};
@@ -873,7 +863,6 @@
 
   // ---- Recording -------------------------------------------------------
 
-  // cloud-saves.js opens the same database with the same schema.
   function openDb(callback) {
     try {
       var request = indexedDB.open(DB_NAME, 1);
@@ -923,69 +912,21 @@
     });
   }
 
-  // The sync engine of the page around the game, or null.
-  function findEngine() {
-    if (engine) return engine;
-    var frame = window;
-    for (var depth = 0; depth < 6; depth++) {
-      try {
-        if (frame.GMSSaves && frame.GMSSaves.notify) {
-          engine = frame.GMSSaves;
-          return engine;
-        }
-      } catch (error) {
-        return null;
-      }
-      if (frame.parent === frame) break;
-      frame = frame.parent;
-    }
-    return null;
-  }
-
-  function tellEngine(what) {
-    var found = findEngine();
-    if (found) {
-      try {
-        found.notify(gameId, what);
-      } catch (error) {}
-    }
-  }
-
   window.addEventListener("pagehide", function () {
     if (settledTimer) saveSettled();
     clearTimeout(flushTimer);
     flush();
-    tellEngine("closing");
   });
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") {
       clearTimeout(flushTimer);
       flush();
-      tellEngine("hidden");
     }
   });
 
-  // A game opened on its own, not inside a play page, gets the engine too,
-  // once it has loaded, so its saves still go to the cloud for a signed-in
-  // account. Its cloud save cannot be restored before it starts here.
-  window.addEventListener("load", function () {
-    if (findEngine()) return;
-    try {
-      if (!storage || !getItem.call(storage, "uuid")) return;
-    } catch (error) {
-      return;
-    }
-    var script = document.createElement("script");
-    // Absolute: game pages set <base> to the CDN.
-    script.src = location.origin + "/assets/js/cloud-saves.js?v=10";
-    script.async = true;
-    script.onload = function () {
-      if (window.GMSSaves) window.GMSSaves.attach(gameId, { standalone: true });
-    };
-    document.head.appendChild(script);
-  });
+  // Saves stay in this browser's own storage. There is no cloud sync.
 
-  // ---- SDK for games built for 55GMS -----------------------------------
+  // ---- SDK for games that use the local save helper ---------------------
 
   var NATIVE_KEY = "native-save/" + gameId;
   window.gmsSaves = {
@@ -1011,8 +952,8 @@
     },
   };
 
-  // raw: the unpatched methods, for cloud-saves.js when it runs in this
-  // same document, so restoring a save is not recorded as the game's doing.
+  // raw: the unpatched methods, for save restore code in this document, so
+  // restoring a save is not recorded as the game's doing.
   window.__gmsSaveAgent = {
     gameId: gameId,
     flush: flush,

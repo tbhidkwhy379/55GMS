@@ -1,5 +1,5 @@
 // Stand-in for the Poki SDK: the game calls these, nothing is shown.
-// No reward without an ad: 55GMS Ads' SDK (sdk.min.js) replaces rewardedBreak.
+// Rewards are free: rewardedBreak always answers "watched".
 (() => {
   const done = (value) => () => Promise.resolve(value);
   const noop = () => {};
@@ -7,7 +7,7 @@
     {
       init: done(),
       commercialBreak: done(),
-      rewardedBreak: done(false),
+      rewardedBreak: done(true),
       displayAd: noop,
       destroyAd: noop,
       getURLParam: () => "",

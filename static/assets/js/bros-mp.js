@@ -1,9 +1,9 @@
 // Blue Wizard's sports games (BasketBros, SoccerBros, BaseballBros,
 // FootballBros, HockeyBros) look for their servers at <region>.<this page's host>:
-// https://EA.55gms.com/ping to list regions, wss://EA.55gms.com/0 to play.
+// an EA subdomain of the page host for region pings and play sockets.
 // Those hosts do not exist, and the games' own servers are on blocked
-// domains, so send both to the 55GMS multiplayer server
-// (github.com/55gms/multiplayer) on this page's own host instead.
+// domains, so send both to the multiplayer server on this page's own host
+// instead.
 //
 // Load it before the game, with the server's name for the game:
 //   <script src="/assets/js/bros-mp.js?v=2" data-game="soccerbros"></script>

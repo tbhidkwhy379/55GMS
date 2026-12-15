@@ -7482,30 +7482,16 @@
 							})*/
                 });
               }),
+              // Rewarded ads are free: no ad is shown, the reward is granted.
               (this.rewardedBreak = function (e) {
-                console.log(123);
                 return new Promise(function (i) {
                   var r = n.ads.position.rewarded;
                   a.clearAnnotations(),
                     a.setDataAnnotations({
                       opportunityId: Qe(),
                       position: r,
-                    }); //,
-                  // this.callHandler("onFinish", {
-                  // 	type: n.ads.completed,
-                  // 	rewardAllowed: !0
-                  // })
-                  // n.ads.completed;
-                  // i(1);
-                  at.track(n.tracking.screen.rewardedBreak),
-                    t.SDK.requestAd({
-                      position: r,
-                      onFinish: function (e) {
-                        console.log(e);
-                        e.length > 0 ? i(!e[0].rewardAllowed) : i(!1);
-                      },
-                      onStart: e,
                     });
+                  at.track(n.tracking.screen.rewardedBreak), i(!0);
                 });
               }),
               (this.happyTime = function (e) {

@@ -1,13 +1,13 @@
 # Multiplayer server
 
 Multiplayer games whose own servers are gone, or blocked, play against the
-55GMS multiplayer server instead: [55gms/multiplayer](https://github.com/55gms/multiplayer).
+Reds Exploit Corner multiplayer server instead: [55gms/multiplayer](https://github.com/55gms/multiplayer).
 It is a separate Node process on the same box (`gms-multiplayer`, `127.0.0.1:8093`),
 and Caddy sends `/api/mp/*` on every hostname to it, the same way `/api/live/*`
 goes to epoxy-server. If it is down, only multiplayer breaks.
 
 Each game gets endpoints under `/api/mp/<game>/` that speak the protocol its
-client already expects. 55GMS players only play each other.
+client already expects. Reds Exploit Corner players only play each other.
 
 ## 1v1.lol (`static/misc/nowgg/`)
 
@@ -20,30 +20,25 @@ The build's Photon app is archived (`ApplicationArchived`), so it sat on
 multiplayer server on another port with
 `localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"`.
 
-A 55GMS account stands in for the game's Google login (`docs/1v1-backend.md`):
-the page adds the account's game token to each Photon connection, the server
-asks 55GMS whose it is, and ranked (`1v1_Competitive`) is for accounts only.
-The server decides each `1v1` and ranked 1v1 result from the players' own
-messages and posts it to 55GMS at `/api/1v1/internal/match`, which keeps the
-ratings, XP and battle pass. Both sides need the same `MP_SHARED_SECRET`.
-Friends do not work; parties do. Details, setup and the capture tool are in
-that repo's README.
+Accounts are removed; players join as guests with the saved guest name. The
+server decides each `1v1` result from the players' own messages. Friends do
+not work; parties do. Details, setup and the capture tool are in that repo's
+README.
 
-A casual search that finds no room on 55GMS goes straight to another public
+A casual search that finds no room on Reds Exploit Corner goes straight to another public
 1v1.lol server's queue, 1v1.lol Reloaded's (`wss://ws.onecloudcdn.site/ns`).
 The multiplayer server passes the player's master connection through and
 relays the game server connection at `/api/mp/1v1/remote`, so the page needs
-no change. There the player is named `55gms.com`; on their own screen the
+no change. There the player is named `Reds Exploit Corner`; on their own screen the
 players they meet there get random names from a list. The multiplayer server
-referees their casual `1v1` matches from the relayed messages, so a signed-in
-player still gets XP, stats and battle pass progress; they are never rated.
-Ranked and parties stay on 55GMS.
+referees their casual `1v1` matches from the relayed messages; they are never
+rated. Ranked and parties stay on Reds Exploit Corner.
 
 ## BasketBros, SoccerBros, BaseballBros, FootballBros, HockeyBros, Fight Bros, Wrestle Bros
 
 Blue Wizard's games find their servers from the page's own hostname, so on
-55GMS they dialled `wss://EA.55gms.com/0` (and pinged `https://EA.55gms.com/ping`
-for the region list), which does not exist; their real servers are on
+Reds Exploit Corner they dialled an `EA.` subdomain of the page host for WebSocket
+and ping URLs, which does not exist; their real servers are on
 `*.basketbros.io`, which filters block. `static/assets/js/bros-mp.js`, loaded
 before the game on `static/misc/{basketbros-io,soccerbros,baseballbros-io,footballbros,hockey-bros,fight-bros,wrestle-bros}/index.html`
 with `data-game` set to the server's name for it, sends both to
@@ -108,9 +103,9 @@ breaks it after a room is found.
 
 ## Smash Karts (`static/misc/smashkarts/`)
 
-Smash Karts' own Photon servers still run, and its build still plays on them. 55GMS hosts the build itself (the page, and `Build/`, `StreamingAssets/`, `scripts/` in the assets repo) and puts the multiplayer server in front of its Photon traffic, so that private games and parties are on 55GMS and PLAY still reaches everyone who plays on the official cloud. An inline script before the `<base>` wraps `WebSocket`: any `*.exitgames.com`, `*.exitgamescloud.com` or `*.photonengine.io` address becomes `/api/mp/smashkarts/ns` on the page's host, and the server's own `/api/mp/…` addresses are kept on that host. Locally, point it at a multiplayer server on another port with `localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"`.
+Smash Karts' own Photon servers still run, and its build still plays on them. Reds Exploit Corner hosts the build itself (the page, and `Build/`, `StreamingAssets/`, `scripts/` in the assets repo) and puts the multiplayer server in front of its Photon traffic, so that private games and parties are on Reds Exploit Corner and PLAY still reaches everyone who plays on the official cloud. An inline script before the `<base>` wraps `WebSocket`: any `*.exitgames.com`, `*.exitgamescloud.com` or `*.photonengine.io` address becomes `/api/mp/smashkarts/ns` on the page's host, and the server's own `/api/mp/…` addresses are kept on that host. Locally, point it at a multiplayer server on another port with `localStorage["gms-mp-base"] = "ws://localhost:8093/api/mp"`.
 
-PLAY looks for a matching room on 55GMS; with none it goes on to the official cloud with the player's own Firebase login (a lone player meets the people who play there, and the game shows no difference). Create and Join (private games, parties) stay on 55GMS: a code the 55GMS server does not know gets "Game does not exist", so a code from a private game on smashkarts.io does not work here. Details are in that repo's README.
+PLAY looks for a matching room on Reds Exploit Corner; with none it goes on to the official cloud with the player's own Firebase login (a lone player meets the people who play there, and the game shows no difference). Create and Join (private games, parties) stay on Reds Exploit Corner: a code the Reds Exploit Corner server does not know gets "Game does not exist", so a code from a private game on smashkarts.io does not work here. Details are in that repo's README.
 
 The page is the official one with everything that was not the game taken out:
 
@@ -147,7 +142,7 @@ in the page's `<head>` before the `<base>`, replaces `WebSocket`, `fetch` and
   engine, a history-mode router): that site's origin. A root path the game
   asks for, which lands on this host or on the CDN's root through the
   `<base>`, goes to that site instead, and a server on a subdomain of this
-  host (`2.55gms.com`) becomes the same subdomain there (`2.mk48.io`).
+  host (`2.<page host>`) becomes the same subdomain there (`2.mk48.io`).
 - `data-local`: root path prefixes that stay in the game folder
   (`/data/ /translation/`), for `data-root` games.
 - `data-block`: hosts whose `<script>`s never load; the script fires `error`.
@@ -175,9 +170,9 @@ What the shim also does by itself:
   (`localStorage["gms-net-cookies:/misc/<folder>"]`) and sent back on later
   tunnelled requests and socket handshakes, so cookie logins can work.
 
-This gets past what breaks such games on 55GMS: `ws://` servers on an
+This gets past what breaks such games on Reds Exploit Corner: `ws://` servers on an
 `https://` page (mixed content), origin checks, and filters that block the
-game's domains (the browser only talks to 55GMS). epoxy-server still refuses
+game's domains (the browser only talks to Reds Exploit Corner). epoxy-server still refuses
 loopback and private addresses, so `*` cannot reach this machine.
 
 WebSockets are spoken by `game-net.js` itself over a raw TCP (`ws:`) or TLS
@@ -234,17 +229,10 @@ connection when tested, and its skins come from a live CDN catalogue),
 Pokemon Showdown, deadshot.io (device attestation), and the Unity games
 (Kour.io, Snowball.io, buildnow.gg, Stumble Guys).
 
-Design and plan for accounts: `docs/superpowers/specs/2026-11-16-1v1-accounts-competitive-design.md`,
-`docs/superpowers/plans/2026-11-16-1v1-accounts-competitive.md`.
-
-Design and plan: `docs/superpowers/specs/2026-11-16-multiplayer-server-design.md`,
-`docs/superpowers/plans/2026-11-16-multiplayer-server.md`.
-
 ## digdig.io (`static/misc/digdig-io/`)
 
 M28 still runs digdig.io's servers, but this is a server of our own, not a relay: `games/digdig` in the multiplayer repo speaks the client's protocol (worked out from the client; the record is that folder's `README.md`) and runs the game itself: the same map as the official one (the client draws it from a seed), digging, ores, combat, fog of war and a leaderboard. Every lobby keeps bots playing (12 diggers, at least 4 bots) that farm ore, hunt smaller diggers, players and bots alike, and run from bigger ones. An inline script before the `<base>` sends the client's server list request (`api.n.m28.io`) to `/api/mp/digdig/servers` and its game socket (`*.s.m28n.net`) to `/api/mp/digdig/play` on the page's host; `localStorage["gms-mp-base"]` points it elsewhere for testing. The `client.js` in the assets repo reports `digdig.io` as the page's hostname to the game, which refuses to start on any other. Each mode button has its own lobbies: FFA, TDM (three coloured teams that cannot hurt each other), Tag (5-minute rounds; seekers turn hiders into seekers), Battle Royale (rounds in a shrinking arena) and Maze (the same maze walls the client draws from the seed). Squads work in FFA, TDM and Maze: up to four players share a lobby and their vision, cannot hurt each other and play on one team in TDM; codes look like `ffa-abc123`, and a code of another mode moves the player to that mode's server.
 
-**Accounts.** A 55GMS account stands in for the game's Discord/Apple login (on with `utils/features.js` `digdig`, the same needs as 1v1.lol: the Postgres account backend, `ADMIN_TOKEN_SECRET`, `MP_SHARED_SECRET`; its tables are created as the server starts, or by hand with `node scripts/add-digdig.js`). Before the game starts, the page gets a game token from `POST /api/digdig/token` and saves it as the game's own login, so the game shows the handle and sends the token to the multiplayer server, which checks it with `/api/digdig/internal/verify`. Signed out, the login buttons (relabelled "Sign in/up with 55GMS" in the assets repo's `client.wasm`; `client.js` sends their navigation through `window.gmsNavigate`) open `/login` and `/signup`. The account keeps gold (a ledger, `digdig_gold_ledger`) and skins (`digdig_items`): the multiplayer server grants the gold each life collected when it ends (`/internal/gold`, once per source) and buys skins through `/internal/buy`, which charges our prices (`utils/digdig-skins.json`) under the account's row lock. Equipped skins are worn only if owned. Achievements are the game's own 35 (the multiplayer server decides who earns one, and the game shows its "Achievement unlocked" card and the Achievements panel's progress): `/internal/achievement` records one (`digdig_achievements`) and pays its reward once (gold from `ACHIEVEMENT_REWARDS` in `services/digdig.js`, or the `spider` face for Master Seeker), and `/internal/stats` adds each life's kills, dirt, gold, tags, Battle Royale wins and ores to the lifetime totals the long ones count (`digdig_stats`, once per source). Guests see 0 gold and keep nothing; their achievements last the visit. The routes are `routes/digdig.js`; the internal ones answer only the multiplayer server (`utils/mpInternal.js`, shared with 1v1.lol).
 
 **Squad joins.** The client joins a squad only once the code's server part matches the server it is on, which it keeps in memory and no server message sets; the page writes the current server id (the mode) there (offset 24 of the object at memory 331776 + 544 in this build) and answers the client's server lookup (`api.n.m28.io/server/<id>`) with `/api/mp/digdig/server`.
 

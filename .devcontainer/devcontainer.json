@@ -1,12 +1,12 @@
 {
-  "name": "55GMS",
+  "name": "Reds Exploit Corner",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "postCreateCommand": "npm install && npm run build",
   "postAttachCommand": "node .",
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": {
-      "label": "55GMS",
+      "label": "Reds Exploit Corner",
       "onAutoForward": "notify"
     }
   }

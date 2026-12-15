@@ -2,15 +2,9 @@
 <html lang="en">
  <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="mad-skills-motocross-2"
-    data-compat="poki"
-  ></script>
   <meta charset="utf-8">
 <script src="/assets/js/game-parts.js?v=3"></script>
+<script defer src="/assets/js/sdks/poki-sdk.js" onload="poki_sdk_loaded()"></script>
 <base href="https://cdn.jsdelivr.net/gh/55gms/assets@82c086bd017fffe6f25feed81af64954a45db8b4/misc/mad-skills-motocross-2/">
 <script>
   GameParts.serve({
@@ -436,8 +430,7 @@
 
         })(document);
     </script>
-  <script defer src="poki-sdk.js" onload="poki_sdk_loaded()"></script>
- </head>
+  </head>
  <body>
   <div id="app-container" class="canvas-app-container">
    <div id="running-from-file-warning" style="display: none; margin: 3em;">

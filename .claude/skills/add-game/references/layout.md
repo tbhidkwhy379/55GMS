@@ -1,11 +1,11 @@
-# 55GMS game layout
+# Reds Exploit Corner game layout
 
 ## Paths
 
 - Catalog: `static/assets/json/load/g.json` (the user may call it `games.json`)
 - Catalog renderer: `static/assets/js/games.js`
-- Game page: `static/misc/<folder>/index.html` (55GMS holds only the pages)
-- Game files: `../assets/misc/<folder>/` (the `55gms/assets` clone next to 55GMS; `ASSETS_REPO` overrides the location)
+- Game page: `static/misc/<folder>/index.html` (Reds Exploit Corner holds only the pages)
+- Game files: `../assets/misc/<folder>/` (the `55gms/assets` clone next to Reds Exploit Corner; `ASSETS_REPO` overrides the location)
 - Cover: `../assets/misc/<folder>/img.webp`
 - Generic launcher: `static/misc/play/index.html`, nested frame `static/misc/misc/frame.html`
 - Shared loading screen: `static/assets/js/loader-ui.js`, `static/assets/css/loader-ui.css`
@@ -21,9 +21,7 @@
 | `node scripts/check-game.js <folder> [--wait 15] [--live]`                        | Loads the game page in headless Chrome with the 55gms/assets jsDelivr base answered from `../assets/misc/<folder>/`. Reports failed requests, errors, loader state, cover, catalog entry, other sites contacted, and a screenshot. `--live` uses the real CDN, for after a push.                    |
 | `node scripts/split-game-files.js <folder>`                                       | In `../assets/misc/<folder>/`, splits files over 20 MB into 10 MB `.partN` pieces and prints `[path, bytes]` lists for `GameLoader`.                                                                                                                                                                |
 | `node scripts/bump-loader-version.js`                                             | Rewrites every loader `?v=` tag to the current version.                                                                                                                                                                                                                                             |
-| `node scripts/pin-game-assets.js ../assets`                                       | Pins every 55gms/assets jsDelivr URL in 55GMS (pages, `<base>`, catalogue covers), `@main` included, to the last pushed commit that changed its folder. Run it after pushing the assets repo if a rebase changed the commit's hash, and commit the result.                                          |
-| `node scripts/build-save-registry.js && node scripts/add-save-agent.js`           | Regenerates the cloud saves game registry (`static/assets/json/saves.json`) and loads the save agent in every game page. Run after adding a game.                                                                                                                                                   |
-| `node scripts/add-ads-sdk.js [../assets]`                                         | Puts the pinned gms-ads `sdk.min.js` tag after the save agent in every game page, with `data-compat` read from the game's files (hand fixes in its `COMPAT` table). Routes the stand-ins' rewarded calls to real 55GMS Ads. Run after the two above.                                                |
+| `node scripts/pin-game-assets.js ../assets`                                       | Pins every 55gms/assets jsDelivr URL in Reds Exploit Corner (pages, `<base>`, catalogue covers), `@main` included, to the last pushed commit that changed its folder. Run it after pushing the assets repo if a rebase changed the commit's hash, and commit the result.                                          |
 
 `rip-game.js` and `check-game.js` drive the installed Google Chrome through `playwright-core` (a devDependency). If the import fails, run `npm install`.
 
@@ -58,4 +56,4 @@ The launcher shows the title, author, and the cover from jsDelivr, waits for the
 
 - `check-game.js` shows the game rendered in its screenshot, loader not showing, no unexplained failed requests or errors, one catalog entry with the right name and author, `img.webp` present.
 - No portal, ad, or tracker hosts under "Other sites contacted".
-- One commit per repo for the turn (several games share them): the files in `55gms/assets`, then the listing in 55GMS, with no non-HTML game file added to 55GMS.
+- One commit per repo for the turn (several games share them): the files in `55gms/assets`, then the listing in Reds Exploit Corner, with no non-HTML game file added to Reds Exploit Corner.

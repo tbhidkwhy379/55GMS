@@ -5,13 +5,10 @@ import path from "node:path";
 // Files later stages are ALLOWED to modify. Anything else is copied through
 // untouched by prepare, so a new kind of file is never half-transformed.
 // easteregg.min.js is third-party and already minified, so it is left alone.
-// captcha-worker.js is a plain SHA-256 search with nothing to hide, and
-// control-flow flattening would slow its loop several times over.
 // save-agent.js wraps localStorage.getItem, which some games call every
 // frame, and is loaded by the game pages under misc/, which are never rebuilt.
 export const JS_SKIP = new Set([
   "easteregg.min.js",
-  "captcha-worker.js",
   "save-agent.js",
 ]);
 

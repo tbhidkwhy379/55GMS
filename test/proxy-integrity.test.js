@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 // Exercise the same core/controller bundles used by embed.html without a browser.
 globalThis.self = globalThis;
-globalThis.location = new URL("https://55gms.test/embed.html");
+globalThis.location = new URL("https://reds.test/embed.html");
 for (const file of [
   "../node_modules/@mercuryworkshop/scramjet/dist/scramjet.js",
   "../node_modules/@mercuryworkshop/scramjet-controller/dist/controller.api.js",
@@ -25,7 +25,7 @@ vm.runInThisContext(
 function createHandler(link) {
   const context = {
     config: $scramjet.defaultConfig,
-    prefix: new URL("https://55gms.test/~/sj/test/"),
+    prefix: new URL("https://reds.test/~/sj/test/"),
     interface: {
       codecEncode: encodeURIComponent,
       codecDecode: decodeURIComponent,
@@ -87,7 +87,7 @@ test("rewritten stylesheet preloads drop the original integrity hash", async () 
     after.headers.get("link"),
     before.headers.get("link").replace('; integrity="sha384-original"', ""),
   );
-  assert.match(after.headers.get("link"), /55gms\.test\/~\/sj\/test\//);
+  assert.match(after.headers.get("link"), /reds\.test\/~\/sj\/test\//);
   assert.match(after.body, /integrity(?:\s|>)/);
   assert.doesNotMatch(after.body, /\sintegrity="sha384-original"/);
 });

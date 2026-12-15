@@ -3,13 +3,6 @@
 <html>
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="harvest-loop"
-    data-compat="poki"
-  ></script>
 	<meta charset="utf-8">
 <script src="/assets/js/loader-ui.js?v=5gz9swuael"></script>
 <script src="/assets/js/game-loader.js?v=5gz9swuael" data-title="Harvest Loop"></script>
@@ -22,6 +15,7 @@
   GameLoader.expect(33481621);
 </script>
 <script src="/assets/js/game-parts.js?v=3"></script>
+<script src="/assets/js/sdks/poki-sdk.js"></script>
 <base href="https://cdn.jsdelivr.net/gh/55gms/assets@82c086bd017fffe6f25feed81af64954a45db8b4/misc/harvest-loop/">
 <script>
   GameParts.serve({
@@ -58,7 +52,41 @@
 <!-- will be copied to the resulting head //-->
 </head>
 <body>
-	<script src="poki/master-loader.js"></script>
+	<script>
+// Loads a Poki-template game's Unity loader after the site's Poki stub. It
+// replaces the CDN master-loader so the game never loads the CDN ad SDK.
+(() => {
+  const current = document.currentScript;
+  const rootRel = "poki/";
+  const config = window.config;
+  const loaders = {
+    unity: "unity.js",
+    "unity-beta": "unity-beta.js",
+    "unity-2020": "unity-2020.js",
+  };
+  const loader = loaders[config?.loader];
+  if (!loader) return;
+  if (config && !config.unityWebglLoaderUrl) {
+    const [year, minor] = String(config.unityVersion || "").split(".");
+    let prefix = "";
+    if (rootRel.startsWith("patch/js/")) prefix = "patch/js/";
+    else if (rootRel.startsWith("patch/sdkv3/")) prefix = "patch/sdkv3/";
+    else if (rootRel.startsWith("loaders/")) prefix = "loaders/v3/";
+    else if (rootRel.startsWith("poki/")) prefix = "/scripts/loaders/v3/";
+    if (prefix) {
+      config.unityWebglLoaderUrl =
+        prefix +
+        (year === "2019" && minor
+          ? `UnityLoader.2019.${minor}.js`
+          : "UnityLoader.js");
+    }
+  }
+  const base = new URL(document.baseURI);
+  const script = document.createElement("script");
+  script.src = new URL(rootRel + loader, base).href;
+  document.body.appendChild(script);
+})();
+</script>
 <!-- will be copied to the resulting body //-->
 <!-- will also be copied to the resulting body //-->
 </body>

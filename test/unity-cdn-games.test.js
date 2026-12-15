@@ -5,6 +5,25 @@ import { readFile, stat } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 
+const manifests = new Map();
+
+async function readManifest(root, page) {
+  const path = new URL("unity-assets.json", root);
+  if (existsSync(path)) return JSON.parse(await readFile(path, "utf8"));
+  // The game files live in the 55gms/assets repo, not this checkout.
+  const base = page.match(
+    /<base href="(https:\/\/cdn\.jsdelivr\.net\/gh\/55gms\/assets@[0-9a-f]{40}\/misc\/[^/"]+\/)">/,
+  )?.[1];
+  assert.ok(base, "page must have a pinned CDN base");
+  const url = new URL("unity-assets.json", base).href;
+  if (!manifests.has(url)) {
+    const response = await fetch(url);
+    assert.equal(response.status, 200, `Could not fetch ${url}`);
+    manifests.set(url, await response.json());
+  }
+  return manifests.get(url);
+}
+
 const folders = [
   "nowgg",
   "amazing-rope-police",
@@ -59,9 +78,8 @@ for (const folder of folders) {
       ).length,
       1,
     );
-    const manifest = JSON.parse(
-      await readFile(new URL("unity-assets.json", root), "utf8"),
-    );
+    const localManifest = existsSync(new URL("unity-assets.json", root));
+    const manifest = await readManifest(root, page);
     assert.equal(manifest.version, 1);
     assert.ok(manifest.files.length);
     for (const [, attributes, script] of page.matchAll(
@@ -102,8 +120,8 @@ for (const folder of folders) {
       }
     }
     for (const file of manifest.files) {
-      const hash = createHash("sha256");
-      let bytes = 0;
+      assert.match(file.sha256, /^[0-9a-f]{64}$/);
+      let total = 0;
       if (file.parts)
         assert.equal(
           existsSync(new URL(file.path, root)),
@@ -111,11 +129,19 @@ for (const folder of folders) {
           `Oversized original remains: ${file.path}`,
         );
       for (const part of file.parts || [file]) {
+        assert.ok(part.size > 0 && part.size <= 20_000_000, `CDN file limit exceeded: ${part.path}`);
+        if (file.parts) assert.ok(part.size <= 10_000_000);
+        total += part.size;
+      }
+      assert.equal(total, file.size, file.path);
+      if (!localManifest) continue;
+
+      const hash = createHash("sha256");
+      let bytes = 0;
+      for (const part of file.parts || [file]) {
         const path = new URL(part.path, root);
         const size = (await stat(path)).size;
         assert.equal(size, part.size);
-        assert.ok(size <= 20_000_000, `CDN file limit exceeded: ${part.path}`);
-        if (file.parts) assert.ok(size <= 10_000_000);
         bytes += size;
         for await (const buffer of createReadStream(path)) hash.update(buffer);
       }

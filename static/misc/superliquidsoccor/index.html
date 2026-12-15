@@ -3,13 +3,6 @@
 
 <head>
   <script src="/assets/js/save-agent.js?v=4"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/55gms/gms-ads@b995962daa60e71ea2ab3bdaf6e10f8c6853a7fe/embed/dist/sdk.min.js"
-    integrity="sha384-TshTwF2bDJgpoZFNenR6Wn1Ldh7BMyNG42LqxG2OTTuBEUk0+Nabn9pIPCWz5AIT"
-    crossorigin="anonymous"
-    data-game-id="superliquidsoccor"
-    data-compat=""
-  ></script>
 	<meta name="robots" content="noindex,nofollow" />
 	<meta charset='utf-8' />
 	<meta name='viewport' content='width=device-width, user-scalable=no' />
@@ -19,7 +12,8 @@
 	<script>
 		GameLoader.track(["index.pck", "index.wasm"], 27878343);
 	</script>
-	<base href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/superliquidsoccor/">
+	<script src="/assets/js/sdks/poki-sdk.js"></script>
+<base href="https://cdn.jsdelivr.net/gh/55gms/assets@e6dafba78d77deea9bf03d88e4d94efec394ef58/misc/superliquidsoccor/">
 	<style type='text/css'>
 		body {
 			touch-action: none;
@@ -155,7 +149,6 @@
 		}
 	</style>
 	<!-- Poki SDK include -->
-	<script src="poki-sdk.js"></script>
 	<script>
 		window.addEventListener('keydown', ev => {
 			if (['ArrowDown', 'ArrowUp', ' '].includes(ev.key)) {

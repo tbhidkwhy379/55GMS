@@ -1,7 +1,7 @@
 # systemd unit for epoxy-server. deploy/setup-epoxy.sh installs it as
 # /etc/systemd/system/epoxy-server.service; run that again after editing.
 [Unit]
-Description=epoxy-server (Wisp for 55GMS)
+Description=epoxy-server (Wisp for Reds Exploit Corner)
 After=network-online.target
 Wants=network-online.target
 

@@ -115,7 +115,7 @@ test("worker registration and Epoxy init overlap; frame waits for controller han
   const page = runtime(Promise.resolve({ active }));
   let completed = false;
   const ready = page.context.frameRuntime
-    .createController("wss://55gms.test/wisp/")
+    .createController("wss://reds.test/wisp/")
     .then(() => {
       completed = true;
     });
@@ -145,7 +145,7 @@ test("upgrade uses the new worker, not an active worker from the legacy stack", 
   const installing = worker("installing");
   const page = runtime(Promise.resolve({ active: oldWorker, installing }));
   const ready = page.context.frameRuntime.createController(
-    "wss://55gms.test/wisp/",
+    "wss://reds.test/wisp/",
   );
   page.transport.resolve();
   await tick();
@@ -165,7 +165,7 @@ test("startup never waits on a root-scope worker left by an earlier stack", asyn
   const unregistered = deferred();
   let unregisterCalls = 0;
   const legacy = {
-    scope: "https://55gms.test/",
+    scope: "https://reds.test/",
     active: worker(),
     unregister() {
       unregisterCalls++;
@@ -174,11 +174,11 @@ test("startup never waits on a root-scope worker left by an earlier stack", asyn
   };
   const active = worker();
   const page = runtime(
-    Promise.resolve({ scope: "https://55gms.test/stream/", active }),
+    Promise.resolve({ scope: "https://reds.test/stream/", active }),
     Promise.resolve(legacy),
   );
   const ready = page.context.frameRuntime.createController(
-    "wss://55gms.test/wisp/",
+    "wss://reds.test/wisp/",
   );
   page.transport.resolve();
   await tick();
@@ -195,7 +195,7 @@ test("startup never waits on a root-scope worker left by an earlier stack", asyn
 test("retiring the root worker skips other scopes and tolerates failures", async () => {
   let unregisterCalls = 0;
   const scoped = {
-    scope: "https://55gms.test/stream/",
+    scope: "https://reds.test/stream/",
     unregister() {
       unregisterCalls++;
     },
@@ -206,13 +206,13 @@ test("retiring the root worker skips other scopes and tolerates failures", async
     () => Promise.reject(new Error("blocked")),
     () =>
       Promise.resolve({
-        scope: "https://55gms.test/",
+        scope: "https://reds.test/",
         unregister: () => Promise.reject(new Error("blocked")),
       }),
   ]) {
     const page = runtime(Promise.resolve({ active: worker() }), root());
     const ready = page.context.frameRuntime.createController(
-      "wss://55gms.test/wisp/",
+      "wss://reds.test/wisp/",
     );
     page.transport.resolve();
     await tick();
@@ -226,7 +226,7 @@ test("failed worker installation rejects startup and removes its listener", asyn
   const installing = worker("installing");
   const page = runtime(Promise.resolve({ installing }));
   const ready = page.context.frameRuntime.createController(
-    "wss://55gms.test/wisp/",
+    "wss://reds.test/wisp/",
   );
   page.transport.resolve();
   await tick();
@@ -241,7 +241,7 @@ test("worker activation timeout releases listeners instead of hanging startup", 
   const installing = worker("installing");
   const page = runtime(Promise.resolve({ installing }));
   const ready = page.context.frameRuntime.createController(
-    "wss://55gms.test/wisp/",
+    "wss://reds.test/wisp/",
   );
   page.transport.resolve();
   await tick();
@@ -278,7 +278,7 @@ async function realBundles() {
     btoa,
     atob,
     console,
-    navigator: { userAgent: "55GMS proxy runtime test" },
+    navigator: { userAgent: "Reds Exploit Corner proxy runtime test" },
   });
   context.self = context;
   for (const name of ["core", "frame", "util", "net"]) {
@@ -342,7 +342,7 @@ test("frame URLs use neutral asset paths and an opaque, reversible target token"
 
   const page = runtime(Promise.resolve({ active: worker() }));
   const ready = page.context.frameRuntime.createController(
-    "wss://55gms.test/api/live/",
+    "wss://reds.test/api/live/",
   );
   page.transport.resolve();
   await tick();
@@ -362,7 +362,7 @@ test("frame URLs use neutral asset paths and an opaque, reversible target token"
     assert.doesNotMatch(path, /scram|controller|epoxy|inject|sj/i);
   assert.deepEqual(
     JSON.parse(JSON.stringify(page.calls.find((call) => call.transport))),
-    { transport: { wisp: "wss://55gms.test/api/live/", wisp_v2: true } },
+    { transport: { wisp: "wss://reds.test/api/live/", wisp_v2: true } },
   );
 
   // The real core builds frame URLs through the codec: no readable target.
@@ -370,7 +370,7 @@ test("frame URLs use neutral asset paths and an opaque, reversible target token"
     "https://vidsrc.party/embed/movie/550",
     {
       config: context.frameRuntime.core.defaultConfig,
-      prefix: new URL("https://55gms.test/stream/tab/frame/"),
+      prefix: new URL("https://reds.test/stream/tab/frame/"),
       interface: { codecEncode: codec.encode, codecDecode: codec.decode },
     },
     {
@@ -402,7 +402,7 @@ async function newTabPage() {
     },
   };
   let openHandler;
-  const prefix = "https://55gms.test/~/sj/test/frame/";
+  const prefix = "https://reds.test/~/sj/test/frame/";
   const client = {
     context: { prefix: new URL(prefix) },
     unrewriteUrl: (url) => decodeURIComponent(url.slice(prefix.length)),
@@ -554,7 +554,7 @@ test("shell creates, navigates and closes popup tabs only for the matching embed
   const calls = [];
   const context = vm.createContext({
     URL,
-    location: { origin: "https://55gms.test" },
+    location: { origin: "https://reds.test" },
     tabs,
     SEARCH_URL: "https://duckduckgo.com/?q=",
     createTab(options) {
@@ -599,7 +599,7 @@ test("shell creates, navigates and closes popup tabs only for the matching embed
     type,
     detail = {},
     source = opener.iframe.contentWindow,
-    origin = "https://55gms.test",
+    origin = "https://reds.test",
   ) =>
     context.handleBridgeMessage({
       source,
@@ -700,7 +700,7 @@ test("actual pinned bundles agree on versions and reuse untouched cached asset b
   assert.equal(context.$scramjetController.VERSION, "0.0.14");
   context.$scramjetController.assertRuntimeScramjetVersion();
   const transport = new context.EpoxyTransport.default({
-    wisp: "wss://55gms.test/wisp/",
+    wisp: "wss://reds.test/wisp/",
     wisp_v2: true,
   });
   await transport.init();
@@ -819,13 +819,13 @@ test("new worker routes proxied requests and leaves site assets alone", async ()
     context,
   );
   handlers.fetch({
-    request: { url: "https://55gms.test/assets/js/script.js" },
+    request: { url: "https://reds.test/assets/js/script.js" },
     respondWith() {
       throw new Error("Local asset was intercepted");
     },
   });
   handlers.fetch({
-    request: { url: "https://55gms.test/stream/tab/frame/target" },
+    request: { url: "https://reds.test/stream/tab/frame/target" },
     respondWith(value) {
       assert.equal(value, "proxied");
     },
@@ -850,13 +850,13 @@ test("restarted worker tells the uncontrolled embed pages to reconnect", async (
     setTimeout(callback) {
       revive = callback;
     },
-    registration: { scope: "https://55gms.test/stream/" },
+    registration: { scope: "https://reds.test/stream/" },
     clients: {
       async matchAll(options) {
         query = options;
         return [
-          client("https://55gms.test/embed.html#https://example.com/"),
-          client("https://55gms.test/stream/tab/frame/token"),
+          client("https://reds.test/embed.html#https://example.com/"),
+          client("https://reds.test/stream/tab/frame/token"),
         ];
       },
     },
@@ -872,7 +872,7 @@ test("restarted worker tells the uncontrolled embed pages to reconnect", async (
   // Controlled proxied frames already get the controller bundle's own notice.
   assert.deepEqual(JSON.parse(JSON.stringify(sent)), [
     {
-      url: "https://55gms.test/embed.html#https://example.com/",
+      url: "https://reds.test/embed.html#https://example.com/",
       message: { $controller$swrevive: {} },
     },
   ]);

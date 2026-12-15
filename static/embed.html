@@ -373,13 +373,13 @@
 
         for (const rewind of doc.querySelectorAll(".jw-icon-rewind")) {
           if (!rewind.parentElement) continue;
-          if (rewind.nextElementSibling?.classList.contains("jw-55gms-forward-ten")) {
+          if (rewind.nextElementSibling?.classList.contains("jw-forward-ten")) {
             continue;
           }
 
           const button = rewind.cloneNode(false);
           button.classList.remove("jw-icon-rewind");
-          button.classList.add("jw-55gms-forward-ten");
+          button.classList.add("jw-forward-ten");
           for (const attribute of button.getAttributeNames()) {
             if (
               attribute === "id" ||
