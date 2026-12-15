@@ -129,7 +129,10 @@ for (const folder of folders) {
           `Oversized original remains: ${file.path}`,
         );
       for (const part of file.parts || [file]) {
-        assert.ok(part.size > 0 && part.size <= 20_000_000, `CDN file limit exceeded: ${part.path}`);
+        assert.ok(
+          part.size > 0 && part.size <= 20_000_000,
+          `CDN file limit exceeded: ${part.path}`,
+        );
         if (file.parts) assert.ok(part.size <= 10_000_000);
         total += part.size;
       }

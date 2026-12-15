@@ -388,4 +388,3 @@
       console.error("Could not load more games", error);
     });
 })();
-

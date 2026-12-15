@@ -170,7 +170,9 @@ async function readSource(name, sourceDir) {
 
 const [outDir, sourceDir] = process.argv.slice(2);
 if (!outDir) {
-  console.error("usage: node scripts/build-proxy-cdn.js <out-dir> [source-dir]");
+  console.error(
+    "usage: node scripts/build-proxy-cdn.js <out-dir> [source-dir]",
+  );
   process.exit(1);
 }
 mkdirSync(outDir, { recursive: true });

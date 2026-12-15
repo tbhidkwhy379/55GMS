@@ -47,7 +47,12 @@
       getToken: resolved(null),
       isUserAccountAvailable: false,
     },
-    data: { getItem: resolved(null), setItem: noop, removeItem: noop, clear: noop },
+    data: {
+      getItem: resolved(null),
+      setItem: noop,
+      removeItem: noop,
+      clear: noop,
+    },
   };
   const api = new Proxy(sdk, {
     get(target, name) {

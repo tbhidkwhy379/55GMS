@@ -10,8 +10,8 @@
               c = "?",
               l =
                 /^(?:[Uu]ncaught (?:exception: )?)?(?:((?:Eval|Internal|Range|Reference|Syntax|Type|URI|)Error): )?(.*)$/;
-            (s.noConflict = function () {
-              return (i.TraceKit = d), s;
+            ((s.noConflict = function () {
+              return ((i.TraceKit = d), s);
             }),
               (s.wrap = function (e) {
                 return function () {
@@ -47,13 +47,13 @@
 
                 function c(t, i, n, r, o) {
                   if (d)
-                    s.computeStackTrace.augmentStackTraceWithInitialElement(
+                    (s.computeStackTrace.augmentStackTraceWithInitialElement(
                       d,
                       i,
                       n,
                       t,
                     ),
-                      h();
+                      h());
                   else if (o) A(s.computeStackTrace(o), !0, o);
                   else {
                     var a,
@@ -67,7 +67,7 @@
                       var p = t.match(l);
                       p && ((a = p[1]), (u = p[2]));
                     }
-                    (c.func = s.computeStackTrace.guessFunctionName(
+                    ((c.func = s.computeStackTrace.guessFunctionName(
                       c.url,
                       c.line,
                     )),
@@ -84,7 +84,7 @@
                         },
                         !0,
                         null,
-                      );
+                      ));
                   }
                   return !!e && e.apply(this, arguments);
                 }
@@ -96,7 +96,7 @@
                 function h() {
                   var e = d,
                     t = a;
-                  (d = null), (a = null), A(e, !1, t);
+                  ((d = null), (a = null), A(e, !1, t));
                 }
 
                 function m(e) {
@@ -106,7 +106,7 @@
                   }
                   var t = s.computeStackTrace(e);
                   throw (
-                    ((d = t),
+                    (d = t),
                     (a = e),
                     setTimeout(
                       function () {
@@ -114,22 +114,22 @@
                       },
                       t.incomplete ? 2e3 : 0,
                     ),
-                    e)
+                    e
                   );
                 }
                 return (
                   (m.subscribe = function (a) {
-                    !(function () {
+                    (!(function () {
                       if (!0 === t) return;
-                      (e = i.onerror), (i.onerror = c), (t = !0);
+                      ((e = i.onerror), (i.onerror = c), (t = !0));
                     })(),
                       (function () {
                         if (!0 === r) return;
-                        (n = i.onunhandledrejection),
+                        ((n = i.onunhandledrejection),
                           (i.onunhandledrejection = p),
-                          (r = !0);
+                          (r = !0));
                       })(),
-                      o.push(a);
+                      o.push(a));
                   }),
                   (m.unsubscribe = function (a) {
                     for (var s = o.length - 1; s >= 0; --s)
@@ -156,7 +156,7 @@
                     var o = /(.*)\:\/\/([^:\/]+)([:\d]*)\/{0,1}([\s\S]*)/.exec(
                       e,
                     );
-                    o &&
+                    (o &&
                       o[2] === r &&
                       (n = (function (e) {
                         if (!s.remoteFetching) return "";
@@ -169,13 +169,15 @@
                             }
                           })();
                           return (
-                            t.open("GET", e, !1), t.send(""), t.responseText
+                            t.open("GET", e, !1),
+                            t.send(""),
+                            t.responseText
                           );
                         } catch (e) {
                           return "";
                         }
                       })(e)),
-                      (t[e] = n ? n.split("\n") : []);
+                      (t[e] = n ? n.split("\n") : []));
                   }
                   return t[e];
                 }
@@ -271,7 +273,7 @@
                     ) {
                       var m = r[1] ? "\\s+" + r[1] : "",
                         g = r[2].split(",").join("\\s*,\\s*");
-                      (t = a(r[3]).replace(/;$/, ";?")),
+                      ((t = a(r[3]).replace(/;$/, ";?")),
                         (n = new RegExp(
                           "function" +
                             m +
@@ -280,7 +282,7 @@
                             "\\s*\\)\\s*{\\s*" +
                             t +
                             "\\s*}",
-                        ));
+                        )));
                     } else n = new RegExp(a(l).replace(/\s+/g, "\\s+"));
                     if ((o = A(n, s))) return o;
                     if (
@@ -331,7 +333,7 @@
                   ) {
                     if ((i = a.exec(h[f]))) {
                       var b = i[2] && 0 === i[2].indexOf("native");
-                      i[2] &&
+                      (i[2] &&
                         0 === i[2].indexOf("eval") &&
                         (t = u.exec(i[2])) &&
                         ((i[2] = t[1]), (i[3] = t[2]), (i[4] = t[3])),
@@ -341,7 +343,7 @@
                           args: b ? [i[2]] : [],
                           line: i[3] ? +i[3] : null,
                           column: i[4] ? +i[4] : null,
-                        });
+                        }));
                     } else if ((i = d.exec(h[f])))
                       n = {
                         url: i[2],
@@ -352,7 +354,9 @@
                       };
                     else {
                       if (!(i = s.exec(h[f]))) continue;
-                      i[3] && i[3].indexOf(" > eval") > -1 && (t = A.exec(i[3]))
+                      (i[3] &&
+                      i[3].indexOf(" > eval") > -1 &&
+                      (t = A.exec(i[3]))
                         ? ((i[3] = t[1]), (i[4] = t[2]), (i[5] = null))
                         : 0 !== f ||
                           i[5] ||
@@ -364,11 +368,11 @@
                           args: i[2] ? i[2].split(",") : [],
                           line: i[4] ? +i[4] : null,
                           column: i[5] ? +i[5] : null,
-                        });
+                        }));
                     }
-                    !n.func && n.line && (n.func = r(n.url, n.line)),
+                    (!n.func && n.line && (n.func = r(n.url, n.line)),
                       (n.context = n.line ? o(n.url, n.line) : null),
-                      m.push(n);
+                      m.push(n));
                   }
                   return m.length
                     ? (m[0] &&
@@ -391,9 +395,9 @@
                     line: i,
                   };
                   if (a.url && a.line) {
-                    (e.incomplete = !1),
+                    ((e.incomplete = !1),
                       a.func || (a.func = r(a.url, a.line)),
-                      a.context || (a.context = o(a.url, a.line));
+                      a.context || (a.context = o(a.url, a.line)));
                     var s = / '([^']+)' /.exec(n);
                     if (
                       (s && (a.column = l(s[1], a.url, a.line)),
@@ -407,9 +411,9 @@
                           !1
                         );
                     }
-                    return e.stack.unshift(a), (e.partial = !0), !0;
+                    return (e.stack.unshift(a), (e.partial = !0), !0);
                   }
-                  return (e.incomplete = !0), !1;
+                  return ((e.incomplete = !0), !1);
                 }
 
                 function f(e, t) {
@@ -444,13 +448,13 @@
                           n.func = i.input.substring(0, i.input.indexOf("{"));
                         } catch (e) {}
                       if ((o = h(p))) {
-                        (n.url = o.url),
+                        ((n.url = o.url),
                           (n.line = o.line),
-                          n.func === c && (n.func = r(n.url, n.line));
+                          n.func === c && (n.func = r(n.url, n.line)));
                         var m = / '([^']+)' /.exec(e.message || e.description);
                         m && (n.column = l(m[1], o.url, o.line));
                       }
-                      A["" + p] ? (u = !0) : (A["" + p] = !0), d.push(n);
+                      (A["" + p] ? (u = !0) : (A["" + p] = !0), d.push(n));
                     }
                   t && d.splice(0, t);
                   var b = {
@@ -519,7 +523,8 @@
                                 try {
                                   c.context = o(c.url, c.line);
                                 } catch (e) {}
-                              c.context || (c.context = [s[A + 1]]), d.push(c);
+                              (c.context || (c.context = [s[A + 1]]),
+                                d.push(c));
                             }
                           }
                           return d.length
@@ -605,12 +610,12 @@
                             v.func || (v.func = r(v.url, v.line));
                             var E = o(v.url, v.line),
                               x = E ? E[Math.floor(E.length / 2)] : null;
-                            E &&
+                            (E &&
                             x.replace(/^\s*/, "") ===
                               t[f + 1].replace(/^\s*/, "")
                               ? (v.context = E)
                               : (v.context = [t[f + 1]]),
-                              p.push(v);
+                              p.push(v));
                           }
                         }
                         return p.length
@@ -668,7 +673,7 @@
                     );
                   };
                 };
-                e("setTimeout"), e("setInterval");
+                (e("setTimeout"), e("setInterval"));
               }),
               s.remoteFetching || (s.remoteFetching = !0),
               s.collectWindowErrors || (s.collectWindowErrors = !0),
@@ -677,7 +682,7 @@
               (r = []),
               void 0 ===
                 (o = "function" == typeof (n = s) ? n.apply(t, r) : n) ||
-                (e.exports = o);
+                (e.exports = o));
           }
 
           function u(e, t) {
@@ -698,9 +703,9 @@
     var r = (t[n] = {
       exports: {},
     });
-    return e[n](r, r.exports, i), r.exports;
+    return (e[n](r, r.exports, i), r.exports);
   }
-  (i.n = (e) => {
+  ((i.n = (e) => {
     var t = e && e.__esModule ? () => e.default : () => e;
     return (
       i.d(t, {
@@ -841,7 +846,7 @@
       };
       const r = (function () {
         function e() {}
-        return (e.debug = !1), (e.log = !1), e;
+        return ((e.debug = !1), (e.log = !1), e);
       })();
       var o = function () {
         return (
@@ -878,18 +883,18 @@
               i)
             ) {
               var r = function (i) {
-                n.removeEventListener.bind(n)(e, r), t(i);
+                (n.removeEventListener.bind(n)(e, r), t(i));
               };
               this.listeners[e].push(r);
             } else this.listeners[e].push(t);
           }),
           (e.dispatchEvent = function (e, t) {
-            void 0 === t && (t = {}),
+            (void 0 === t && (t = {}),
               !r.debug ||
                 (window.process &&
                   window.process.env &&
                   "test" === window.process.env.NODE_ENV) ||
-                console.info(e, t);
+                console.info(e, t));
             for (
               var i = Object.keys(this.listeners), n = 0;
               n < i.length;
@@ -940,7 +945,7 @@
       };
       const c = (function () {
         function e(e) {
-          void 0 === e && (e = {}),
+          (void 0 === e && (e = {}),
             this.setTimings(e),
             (this.timingIdx = {
               timePerTry: 0,
@@ -961,7 +966,7 @@
             a.addEventListener(
               n.ads.stopped,
               this.startTimeBetweenAdsTimer.bind(this),
-            );
+            ));
         }
         return (
           (e.prototype.setTimings = function (e) {
@@ -1008,13 +1013,13 @@
           }),
           (e.prototype.startTimer = function (e, t) {
             var i = this;
-            void 0 === t && (t = function () {}),
+            (void 0 === t && (t = function () {}),
               this.getTiming(e) <= 0
                 ? t()
                 : (this.timers[e] && clearTimeout(this.timers[e]),
                   (this.timers[e] = window.setTimeout(function () {
-                    i.stopTimer(e), t();
-                  }, this.getTiming(e))));
+                    (i.stopTimer(e), t());
+                  }, this.getTiming(e)))));
           }),
           (e.prototype.getTiming = function (e) {
             var t = this.timings[e];
@@ -1120,7 +1125,7 @@
             return function (s) {
               return (function (o) {
                 if (i) throw new TypeError("Generator is already executing.");
-                for (; a; )
+                for (; a;)
                   try {
                     if (
                       ((i = 1),
@@ -1148,16 +1153,18 @@
                           }
                         );
                       case 5:
-                        a.label++, (n = o[1]), (o = [0]);
+                        (a.label++, (n = o[1]), (o = [0]));
                         continue;
                       case 7:
-                        (o = a.ops.pop()), a.trys.pop();
+                        ((o = a.ops.pop()), a.trys.pop());
                         continue;
                       default:
                         if (
-                          !((r = a.trys),
-                          (r = r.length > 0 && r[r.length - 1]) ||
-                            (6 !== o[0] && 2 !== o[0]))
+                          !(
+                            (r = a.trys),
+                            (r = r.length > 0 && r[r.length - 1]) ||
+                              (6 !== o[0] && 2 !== o[0])
+                          )
                         ) {
                           a = 0;
                           continue;
@@ -1170,19 +1177,19 @@
                           break;
                         }
                         if (6 === o[0] && a.label < r[1]) {
-                          (a.label = r[1]), (r = o);
+                          ((a.label = r[1]), (r = o));
                           break;
                         }
                         if (r && a.label < r[2]) {
-                          (a.label = r[2]), a.ops.push(o);
+                          ((a.label = r[2]), a.ops.push(o));
                           break;
                         }
-                        r[2] && a.ops.pop(), a.trys.pop();
+                        (r[2] && a.ops.pop(), a.trys.pop());
                         continue;
                     }
                     o = t.call(e, a);
                   } catch (e) {
-                    (o = [6, e]), (n = 0);
+                    ((o = [6, e]), (n = 0));
                   } finally {
                     i = r = 0;
                   }
@@ -1225,9 +1232,9 @@
                           : [3, 3]
                       );
                     case 2:
-                      return (i = o.sent()), [3, 4];
+                      return ((i = o.sent()), [3, 4]);
                     case 3:
-                      (i = []), (o.label = 4);
+                      ((i = []), (o.label = 4));
                     case 4:
                       return (
                         (t = i),
@@ -1278,7 +1285,7 @@
                         [3, 6]
                       );
                     case 5:
-                      return o.sent(), [3, 6];
+                      return (o.sent(), [3, 6]);
                     case 6:
                       return [2];
                   }
@@ -2245,7 +2252,7 @@
         },
         Z = parseInt(I("site_id"), 10) || 0,
         q = "desktop";
-      y() && (q = "mobile"), w() && (q = "tablet");
+      (y() && (q = "mobile"), w() && (q = "tablet"));
       var K = "rewarded",
         Q = "video",
         N = {
@@ -3494,7 +3501,7 @@
                 ),
                 e.config,
               );
-              window.pbjs.addAdUnits(
+              (window.pbjs.addAdUnits(
                 (function (e, t, i) {
                   var n, r;
                   i = i.toUpperCase();
@@ -3565,7 +3572,7 @@
                   triplelift: {
                     bidCpmAdjustment: O,
                   },
-                });
+                }));
             });
           }
         },
@@ -3589,7 +3596,7 @@
                     : {},
                 ),
               function () {
-                (H = !(function (e, t) {
+                ((H = !(function (e, t) {
                   var i, n;
                   t = t.toUpperCase();
                   var r =
@@ -3602,16 +3609,16 @@
                       : n.amazon;
                   return !!r && Math.random() > r;
                 })(n, t)),
-                  e.callback && e.callback();
+                  e.callback && e.callback());
               },
             );
         },
         W = function () {
-          !(function () {
+          (!(function () {
             if (!window.__tcfapi) {
               var e = window.top,
                 t = {};
-              (window.__tcfapi = function (i, n, r, o) {
+              ((window.__tcfapi = function (i, n, r, o) {
                 var a = "" + Math.random(),
                   s = {
                     __tcfapiCall: {
@@ -3621,7 +3628,7 @@
                       callId: a,
                     },
                   };
-                (t[a] = r), e.postMessage(s, "*");
+                ((t[a] = r), e.postMessage(s, "*"));
               }),
                 window.addEventListener(
                   "message",
@@ -3638,7 +3645,7 @@
                       (t[n.callId] = null));
                   },
                   !1,
-                );
+                ));
             }
           })(),
             window.pbjs.que.push(function () {
@@ -3651,14 +3658,14 @@
                   },
                 },
               });
-            });
+            }));
         },
         J = function () {
-          !(function () {
+          (!(function () {
             if (!window.__uspapi) {
               var e = window.top,
                 t = {};
-              (window.__uspapi = function (i, n, r) {
+              ((window.__uspapi = function (i, n, r) {
                 var o = "" + Math.random(),
                   a = {
                     __uspapiCall: {
@@ -3667,7 +3674,7 @@
                       callId: o,
                     },
                   };
-                (t[o] = r), e.postMessage(a, "*");
+                ((t[o] = r), e.postMessage(a, "*"));
               }),
                 window.addEventListener(
                   "message",
@@ -3680,7 +3687,7 @@
                       (t[i.callId] = null));
                   },
                   !1,
-                );
+                ));
             }
           })(),
             window.pbjs.que.push(function () {
@@ -3692,7 +3699,7 @@
                   },
                 },
               });
-            });
+            }));
         };
 
       function Y(e, t, i, r, o, s, d) {
@@ -3731,7 +3738,7 @@
                     }),
                     b = window.pbjs.getHighestCpmBids(p),
                     k = void 0;
-                  b.length > 0 && (k = b[0]),
+                  (b.length > 0 && (k = b[0]),
                     window.pbjs.markWinningBidAsUsed({
                       adUnitCode: p,
                     }),
@@ -3751,7 +3758,7 @@
                         : l.length) > 0 &&
                       a.setDataAnnotations({
                         adDomain: k.meta.advertiserDomains.join(","),
-                      });
+                      }));
                   var y = !1;
                   if (s) {
                     if (c) {
@@ -3784,7 +3791,7 @@
                     }
                     if (1 !== d && (!k || !k.videoCacheKey || k.cpm < B(o))) {
                       var S = 5;
-                      "ninja.io" ===
+                      ("ninja.io" ===
                         (null ===
                           (g =
                             null === window || void 0 === window
@@ -3812,7 +3819,7 @@
                             ("" === $e.gameId ? "" : "?game_id=" + $e.gameId),
                           bidder: "poki",
                           videoCacheKey: "poki",
-                        });
+                        }));
                     }
                     if (!k || !k.videoCacheKey)
                       return void a.dispatchEvent(
@@ -3843,7 +3850,7 @@
                           "null.html?https://prebid.adnxs.com/pbc/v1/cache?uuid=" +
                           k.videoCacheKey;
                     }
-                    D({
+                    (D({
                       event: "video-ready",
                       size: "640x360v",
                       opportunityId: null == h ? void 0 : h.opportunityId,
@@ -3859,9 +3866,9 @@
                         p4d_version_id: $e.versionId,
                         bidder: null == k ? void 0 : k.bidder,
                         bid: null == k ? void 0 : k.cpm,
-                      });
+                      }));
                   }
-                  a.setDataAnnotations({
+                  (a.setDataAnnotations({
                     vhbOnlyMode: y,
                     adTagUrl: v,
                   }),
@@ -3874,12 +3881,12 @@
                           prebidBidder: void 0,
                           prebidBid: void 0,
                         }),
-                    e.requestAd(v);
+                    e.requestAd(v));
                 } catch (t) {
                   e.requestAd(A);
                 }
             };
-          H && m++,
+          (H && m++,
             F && m++,
             H &&
               window.apstag.fetchBids(
@@ -3893,7 +3900,7 @@
                   timeout: 1500,
                 },
                 function (e) {
-                  e.length > 0 && (c = e[0].encodedQsParams), g();
+                  (e.length > 0 && (c = e[0].encodedQsParams), g());
                 },
               ),
             s &&
@@ -3913,7 +3920,7 @@
                     g();
                   },
                 });
-              });
+              }));
         } else e.requestAd(A);
       }
 
@@ -3940,7 +3947,7 @@
       }
       var ee = (function () {
         function e(e, t) {
-          void 0 === t && (t = {}),
+          (void 0 === t && (t = {}),
             (this.retries = 0),
             (this.running = !1),
             (this.ima = e),
@@ -3961,24 +3968,27 @@
               n.ads.ready,
               this.timing.stopWaterfallTimer.bind(this.timing),
             ),
-            a.addEventListener(n.ads.started, this.stopWaterfall.bind(this));
+            a.addEventListener(n.ads.started, this.stopWaterfall.bind(this)));
         }
         return (
           (e.prototype.moveThroughWaterfall = function () {
             if (!1 !== this.running) {
               var e = this.totalRetries;
               if ((this.timing.stopWaterfallTimer(), this.retries < e))
-                return this.timing.nextWaterfallTimer(), void this.requestAd();
-              (this.running = !1),
+                return (
+                  this.timing.nextWaterfallTimer(),
+                  void this.requestAd()
+                );
+              ((this.running = !1),
                 this.timing.resetWaterfallTimerIdx(),
                 a.dispatchEvent(n.ads.error, {
                   message: "No ads",
                   rewardAllowed: !0,
-                });
+                }));
             }
           }),
           (e.prototype.cutOffWaterfall = function () {
-            this.ima.tearDown(), this.moveThroughWaterfall();
+            (this.ima.tearDown(), this.moveThroughWaterfall());
           }),
           (e.prototype.buildAdUnitPaths = function (e) {
             if (r.debug) {
@@ -3991,8 +4001,8 @@
             }
             var i = "desktop",
               o = "midroll";
-            y() ? (i = "mobile") : w() && (i = "tablet"),
-              e === n.ads.position.rewarded && (o = "rewarded");
+            (y() ? (i = "mobile") : w() && (i = "tablet"),
+              e === n.ads.position.rewarded && (o = "rewarded"));
             var a = "/21682198607/";
             return tt.GetIsPokiIFrame()
               ? [
@@ -4041,19 +4051,19 @@
                 ];
           }),
           (e.prototype.start = function (e, t) {
-            void 0 === e && (e = {}),
+            (void 0 === e && (e = {}),
               (this.running = !0),
               (this.retries = 0),
               (this.criteria = e),
               this.timing.resetWaterfallTimerIdx(),
               (this.rewarded = t === n.ads.position.rewarded),
               (this.adUnitPaths = this.buildAdUnitPaths(t)),
-              this.requestAd();
+              this.requestAd());
           }),
           (e.prototype.requestAd = function () {
-            this.timing.startWaterfallTimer(this.cutOffWaterfall.bind(this)),
+            (this.timing.startWaterfallTimer(this.cutOffWaterfall.bind(this)),
               this.retries++,
-              (this.criteria.waterfall = this.retries);
+              (this.criteria.waterfall = this.retries));
             var e = (this.retries - 1) % this.adUnitPaths.length,
               t = this.adUnitPaths[e],
               i =
@@ -4084,12 +4094,12 @@
                 Object.keys(o).forEach(function (e) {
                   if (Object.prototype.hasOwnProperty.call(o, e)) {
                     var t = o[e];
-                    Array.isArray(t) && (t = t.join()),
-                      (s += e + "=" + t + "&");
+                    (Array.isArray(t) && (t = t.join()),
+                      (s += e + "=" + t + "&"));
                   }
                 }),
                 "&cust_params=" + (s = encodeURIComponent(s)) + "&");
-            tt.childDirected && (d += "&tfcd=1"),
+            (tt.childDirected && (d += "&tfcd=1"),
               tt.nonPersonalized && (d += "&npa=1"),
               a.setDataAnnotations({
                 adUnitPath: t,
@@ -4138,16 +4148,16 @@
                         this.totalRetries +
                         ")",
                     ),
-                    this.ima.requestAd(d));
+                    this.ima.requestAd(d)));
           }),
           (e.prototype.isRunning = function () {
             return true;
             //return this.running
           }),
           (e.prototype.stopWaterfall = function () {
-            (this.running = !1),
+            ((this.running = !1),
               this.timing.stopWaterfallTimer(),
-              this.timing.resetWaterfallTimerIdx();
+              this.timing.resetWaterfallTimerIdx());
           }),
           e
         );
@@ -4179,10 +4189,10 @@
           var t = this;
           if (
             ((this.hideElement = function (e) {
-              e.classList.add(oe), e.classList.remove(he);
+              (e.classList.add(oe), e.classList.remove(he));
             }),
             (this.showElement = function (e) {
-              e.classList.add(he), e.classList.remove(oe);
+              (e.classList.add(he), e.classList.remove(oe));
             }),
             (this.progressFaker = new ve(function (e) {
               return t.updateProgressBar(e);
@@ -4197,9 +4207,9 @@
             "undefined" != typeof window && document)
           ) {
             var i = document.createElement("style");
-            (i.innerHTML =
+            ((i.innerHTML =
               "\n.pokiSdkContainer {\n\toverflow: hidden;\n\tposition: absolute;\n\tleft: 0;\n\ttop: 0;\n\twidth: 100%;\n\theight: 100%;\n\tz-index: 1000;\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: center;\n}\n\n.pokiSdkContainer.pokiSdkFixed {\n\tposition: fixed;\n}\n\n.pokiSdkContainer.pokiSdkVisible {\n\tdisplay: block;\n}\n\n.pokiSdkContainer.pokiSdkHidden,\n.pokiSdkSpinnerContainer.pokiSdkHidden {\n\tdisplay: none;\n}\n\n.pokiSdkContainer.pokiSdkHidden,\n.pokiSdkSpinnerContainer {\n\tpointer-events: none;\n}\n\n.pokiSdkSpinnerContainer {\n\tz-index: 10;\n\tposition: absolute;\n\ttop: 0;\n\tleft: 0;\n\twidth: 100%;\n\theight: 100%;\n\tbackground: url('https://a.poki.com/images/thumb_anim_2x.gif') 50% 50% no-repeat;\n\tuser-select: none;\n}\n\n.pokiSdkInsideContainer {\n\tbackground: #000;\n\tposition: relative;\n\tz-index: 1;\n\twidth: 100%;\n\theight: 100%;\n\tdisplay: flex;\n\tflex-direction: column;\n\n\topacity: 0;\n\t-webkit-transition: opacity 0.5s ease-in-out;\n\t-moz-transition: opacity 0.5s ease-in-out;\n\t-ms-transition: opacity 0.5s ease-in-out;\n\t-o-transition: opacity 0.5s ease-in-out;\n\ttransition: opacity 0.5s ease-in-out;\n}\n\n.pokiSdkContainer.pokiSdkVisible .pokiSdkInsideContainer {\n\topacity: 1;\n}\n\n.pokiSDKAdContainer, .pokiSdkVideoContainer {\n\tposition: absolute;\n\twidth: 100%;\n\theight: 100%;\n}\n\n.pokiSdkStartAdButton {\n\tposition: absolute;\n\tz-index: 9999;\n\ttop: 0;\n\n\tpadding-top: 10%;\n\twidth: 100%;\n\theight: 100%;\n\ttext-align: center;\n\tcolor: #FFF;\n\n\tfont: 700 15pt 'Arial', sans-serif;\n\tfont-weight: bold;\n\tletter-spacing: 1px;\n\ttransition: 0.1s ease-in-out;\n\tline-height: 1em;\n}\n\n.pokiSdkPauseButton {\n\tcursor:pointer;\n    position: absolute;\n    top: 50%;\n    left: 50%;\n    z-index: 1;\n}\n\n.pokiSdkPauseButton:before {\n\tcontent: '';\n\tposition: absolute;\n\twidth: 100px;\n\theight: 100px;\n\tdisplay: block;\n\tborder: 2px solid #fff;\n\tborder-radius: 50%;\n\tuser-select: none;\n\tbackground-color: rgba(0, 0, 0, 0.6);\n\ttransition: background-color 0.5s ease;\n\tanimation: 1s linear infinite pulse;\n}\n\n.pokiSdkPauseButton:after {\n\tcontent: '';\n\tposition: absolute;\n\tdisplay: block;\n\tbox-sizing: border-box;\n\tborder-color: transparent transparent transparent #fff;\n\tborder-style: solid;\n\tborder-width: 26px 0 26px 40px;\n\tpointer-events: none;\n\tanimation: 1s linear infinite pulse;\n\tleft: 6px;\n}\n.pokiSdkPauseButtonBG {\n    position: fixed;\n    top: 0;\n    left: 0;\n    display: block;\n    content: '';\n    background: rgba(0, 43, 80, 0.5);\n    width: 100%;\n    height: 100%;\n}\n\n.pokiSdkPauseButtonBG:hover{\n\tbackground: rgba(0, 43, 80, 0.7);\n}\n\n@keyframes pulse {\n\t0% {\n\t\ttransform: translate(-50%, -50%) scale(0.95);\n\t}\n\t70% {\n\t\ttransform: translate(-50%, -50%) scale(1.1);\n\t}\n\t100% {\n\t\ttransform: translate(-50%, -50%) scale(0.95);\n\t}\n}\n\n.pokiSdkProgressContainer {\n\tbackground: #B8C7DD;\n\twidth: 100%;\n\theight: 5px;\n\tposition: absolute;\n\tbottom: 0;\n\tz-index: 9999;\n}\n\n.pokiSdkProgressBar {\n\tposition:relative;\n\tbottom:0px;\n\tbackground: #FFDC00;\n\theight: 100%;\n\twidth: 0%;\n\ttransition: width 0.5s;\n\ttransition-timing-function: linear;\n}\n\n.pokiSdkProgressBar.pokiSdkVisible, .pokiSdkPauseButton.pokiSdkVisible, .pokiSdkStartAdButton.pokiSdkVisible {\n\tdisplay: block;\n\tpointer-events: auto;\n}\n\n.pokiSdkProgressBar.pokiSdkHidden, .pokiSdkPauseButton.pokiSdkHidden, .pokiSdkStartAdButton.pokiSdkHidden {\n\tdisplay: none;\n\tpointer-events: none;\n}\n"),
-              document.head.appendChild(i);
+              document.head.appendChild(i));
           }
         }
         return (
@@ -4210,23 +4220,23 @@
             this.internalSDK = e;
           }),
           (e.prototype.hide = function () {
-            this.hideElement(this.containerDiv),
+            (this.hideElement(this.containerDiv),
               this.hideElement(this.progressContainer),
               this.hidePauseButton(),
               this.hideElement(this.startAdButton),
               this.containerDiv.classList.remove(re),
               (this.progressBar.style.width = "0%"),
-              this.progressFaker.reset();
+              this.progressFaker.reset());
           }),
           (e.prototype.hideSpinner = function () {
             this.hideElement(this.spinnerContainer);
           }),
           (e.prototype.show = function () {
-            this.containerDiv.classList.add(re),
+            (this.containerDiv.classList.add(re),
               this.showElement(this.containerDiv),
               this.showElement(this.spinnerContainer),
               this.showElement(this.progressContainer),
-              this.progressFaker.start();
+              this.progressFaker.start());
           }),
           (e.prototype.getVideoBounds = function () {
             return this.adContainer.getBoundingClientRect();
@@ -4238,40 +4248,40 @@
             return this.videoContainer;
           }),
           (e.prototype.showPauseButton = function () {
-            this.showElement(this.pauseButton),
+            (this.showElement(this.pauseButton),
               this.internalSDK &&
                 this.pauseButton.addEventListener(
                   "click",
                   this.internalSDK.resumeAd.bind(this.internalSDK),
-                );
+                ));
           }),
           (e.prototype.hidePauseButton = function () {
-            this.hideElement(this.pauseButton),
+            (this.hideElement(this.pauseButton),
               this.internalSDK &&
                 this.pauseButton.removeEventListener(
                   "click",
                   this.internalSDK.resumeAd.bind(this.internalSDK),
-                );
+                ));
           }),
           (e.prototype.showStartAdButton = function () {
-            this.showElement(this.startAdButton),
+            (this.showElement(this.startAdButton),
               this.internalSDK &&
                 this.startAdButton.addEventListener(
                   "click",
                   this.internalSDK.startAdClicked.bind(this.internalSDK),
-                );
+                ));
           }),
           (e.prototype.hideStartAdButton = function () {
-            this.hideElement(this.startAdButton),
+            (this.hideElement(this.startAdButton),
               this.internalSDK &&
                 this.startAdButton.removeEventListener(
                   "click",
                   this.internalSDK.startAdClicked.bind(this.internalSDK),
-                );
+                ));
           }),
           (e.prototype.createElements = function (e) {
             var t = this;
-            (this.containerDiv = document.createElement("div")),
+            ((this.containerDiv = document.createElement("div")),
               (this.insideContainer = document.createElement("div")),
               (this.pauseButton = document.createElement("div")),
               (this.pauseButtonBG = document.createElement("div")),
@@ -4305,7 +4315,7 @@
               this.insideContainer.appendChild(this.adContainer),
               this.containerDiv.appendChild(this.pauseButton),
               this.containerDiv.appendChild(this.startAdButton),
-              this.progressContainer.appendChild(this.progressBar);
+              this.progressContainer.appendChild(this.progressBar));
             var i = e || null,
               n = function () {
                 if ((i || (i = document.body), i))
@@ -4319,13 +4329,13 @@
                   }
                 else window.requestAnimationFrame(n);
               };
-            !i ||
+            (!i ||
               i instanceof HTMLElement ||
               ((i = null),
               console.error(
                 "POKI-SDK: wrapper is not a HTMLElement, falling back to document.body",
               )),
-              n();
+              n());
           }),
           e
         );
@@ -4333,7 +4343,7 @@
       var ve = (function () {
           function e(e) {
             var t = this;
-            (this.storedQueue = []),
+            ((this.storedQueue = []),
               (this.progressCallback = e),
               this.reset(),
               a.addEventListener(n.ads.video.progress, function (e) {
@@ -4341,33 +4351,33 @@
                   n = (e.currentTime / e.duration) * i;
                 n < i && t.progressCallback(t.currentProgress + n);
               }),
-              this.initializeNoProgressFix();
+              this.initializeNoProgressFix());
           }
           return (
             (e.prototype.queueFakeProgress = function (e, t, i) {
               var n = this;
-              this.storedQueue.push({
+              (this.storedQueue.push({
                 progressToFake: e,
                 duration: t,
                 stopEvent: i,
               }),
                 a.addEventListener(i, function () {
-                  (n.eventWatcher[i] = !0),
+                  ((n.eventWatcher[i] = !0),
                     (n.currentProgress = n.startProgress + e),
                     (n.startProgress = n.currentProgress),
                     n.progressCallback(n.currentProgress),
                     n.activeQueue.shift(),
-                    n.activeQueue.length > 0 ? n.continue() : n.pause();
-                });
+                    n.activeQueue.length > 0 ? n.continue() : n.pause());
+                }));
             }),
             (e.prototype.fakeProgress = function (e, t, i) {
-              this.activeQueue.push({
+              (this.activeQueue.push({
                 progressToFake: e,
                 duration: t,
                 stopEvent: i,
               }),
                 (this.fakeProgressEvents = !0),
-                this.continue();
+                this.continue());
             }),
             (e.prototype.start = function () {
               this.activeQueue.length > 0 ||
@@ -4378,11 +4388,11 @@
             (e.prototype.continue = function () {
               if (this.activeQueue.length > 0 && !this.tickInterval) {
                 this.startTime = Date.now();
-                (this.tickInterval = window.setInterval(
+                ((this.tickInterval = window.setInterval(
                   this.tick.bind(this),
                   50,
                 )),
-                  (this.active = !0);
+                  (this.active = !0));
               }
             }),
             (e.prototype.pause = function () {
@@ -4392,7 +4402,7 @@
               var e = this.activeQueue[0],
                 t = Date.now() - this.startTime,
                 i = Math.min(t / e.duration, 1);
-              (this.currentProgress =
+              ((this.currentProgress =
                 this.startProgress + e.progressToFake * i),
                 this.fakeProgressEvents &&
                   a.dispatchEvent(n.ads.video.progress, {
@@ -4400,7 +4410,7 @@
                     currentTime: t / 1e3,
                   }),
                 this.progressCallback(this.currentProgress),
-                (this.eventWatcher[e.stopEvent] || 1 === i) && this.pause();
+                (this.eventWatcher[e.stopEvent] || 1 === i) && this.pause());
             }),
             (e.prototype.clearInterval = function () {
               this.tickInterval &&
@@ -4408,7 +4418,7 @@
             }),
             (e.prototype.initializeNoProgressFix = function () {
               var e = this;
-              a.addEventListener(n.ads.started, function (t) {
+              (a.addEventListener(n.ads.started, function (t) {
                 e.progressWatcherTimeout = window.setTimeout(function () {
                   if (e.active) {
                     var i = 100 - e.currentProgress,
@@ -4421,17 +4431,17 @@
                   e.progressWatcherTimeout &&
                     (clearTimeout(e.progressWatcherTimeout),
                     (e.progressWatcherTimeout = 0));
-                });
+                }));
             }),
             (e.prototype.reset = function () {
-              (this.eventWatcher = {}),
+              ((this.eventWatcher = {}),
                 (this.startProgress = 0),
                 (this.startTime = 0),
                 (this.currentProgress = 0),
                 (this.activeQueue = []),
                 (this.active = !1),
                 (this.fakeProgressEvents = !1),
-                this.clearInterval();
+                this.clearInterval());
             }),
             e
           );
@@ -4455,7 +4465,7 @@
               !window.location.hostname.endsWith("poki-gdn.com") && $e.gameId))
           ) {
             var t = document.createElement("iframe");
-            (t.style.display = "none"),
+            ((t.style.display = "none"),
               (t.src =
                 "null.html?https://" +
                 $e.gameId +
@@ -4464,7 +4474,7 @@
                 if (
                   (setInterval(function () {
                     var e = [];
-                    window.pokiKeysChanged.forEach(function (t, i) {
+                    (window.pokiKeysChanged.forEach(function (t, i) {
                       "set" === t
                         ? e.push([t, i, localStorage.getItem(i)])
                         : e.push([t, i]);
@@ -4478,7 +4488,7 @@
                             },
                             "*",
                           ),
-                        window.pokiKeysChanged.clear());
+                        window.pokiKeysChanged.clear()));
                   }, 1e3),
                   !localStorage.getItem("pokiMigrated"))
                 ) {
@@ -4486,7 +4496,7 @@
                     var n = localStorage.key(i);
                     e.push(["set", n, localStorage.getItem(n)]);
                   }
-                  e.length > 0 &&
+                  (e.length > 0 &&
                     t.contentWindow &&
                     t.contentWindow.postMessage(
                       {
@@ -4495,10 +4505,10 @@
                       },
                       "*",
                     ),
-                    localStorage.setItem("pokiMigrated", "1");
+                    localStorage.setItem("pokiMigrated", "1"));
                 }
               }),
-              document.body.appendChild(t);
+              document.body.appendChild(t));
           }
         } else document.addEventListener("DOMContentLoaded", ye);
       }
@@ -4607,7 +4617,7 @@
             return function (s) {
               return (function (o) {
                 if (i) throw new TypeError("Generator is already executing.");
-                for (; a; )
+                for (; a;)
                   try {
                     if (
                       ((i = 1),
@@ -4635,16 +4645,18 @@
                           }
                         );
                       case 5:
-                        a.label++, (n = o[1]), (o = [0]);
+                        (a.label++, (n = o[1]), (o = [0]));
                         continue;
                       case 7:
-                        (o = a.ops.pop()), a.trys.pop();
+                        ((o = a.ops.pop()), a.trys.pop());
                         continue;
                       default:
                         if (
-                          !((r = a.trys),
-                          (r = r.length > 0 && r[r.length - 1]) ||
-                            (6 !== o[0] && 2 !== o[0]))
+                          !(
+                            (r = a.trys),
+                            (r = r.length > 0 && r[r.length - 1]) ||
+                              (6 !== o[0] && 2 !== o[0])
+                          )
                         ) {
                           a = 0;
                           continue;
@@ -4657,19 +4669,19 @@
                           break;
                         }
                         if (6 === o[0] && a.label < r[1]) {
-                          (a.label = r[1]), (r = o);
+                          ((a.label = r[1]), (r = o));
                           break;
                         }
                         if (r && a.label < r[2]) {
-                          (a.label = r[2]), a.ops.push(o);
+                          ((a.label = r[2]), a.ops.push(o));
                           break;
                         }
-                        r[2] && a.ops.pop(), a.trys.pop();
+                        (r[2] && a.ops.pop(), a.trys.pop());
                         continue;
                     }
                     o = t.call(e, a);
                   } catch (e) {
-                    (o = [6, e]), (n = 0);
+                    ((o = [6, e]), (n = 0));
                   } finally {
                     i = r = 0;
                   }
@@ -4685,7 +4697,7 @@
       const _e = (function () {
         function e(e) {
           var t = this;
-          (this.bannerTimeout = null),
+          ((this.bannerTimeout = null),
             (this.allowedToPlayAd = !1),
             (this.runningAd = !1),
             (this.currentWidth = 640),
@@ -4701,12 +4713,13 @@
                       e.label = 1;
                     case 1:
                       return (
-                        e.trys.push([1, 3, , 4]), [4, this.blankVideo.play()]
+                        e.trys.push([1, 3, , 4]),
+                        [4, this.blankVideo.play()]
                       );
                     case 2:
-                      return e.sent(), [2, !0];
+                      return (e.sent(), [2, !0]);
                     case 3:
-                      return e.sent(), [2, !1];
+                      return (e.sent(), [2, !1]);
                     case 4:
                       return [2];
                   }
@@ -4720,7 +4733,7 @@
             (this.volume = e),
             this.initAdDisplayContainer(),
             this.initBlankVideo(),
-            this.initAdsLoader();
+            this.initAdsLoader());
         }
         return (
           (e.prototype.initAdDisplayContainer = function () {
@@ -4732,12 +4745,12 @@
                 )));
           }),
           (e.prototype.initBlankVideo = function () {
-            (this.blankVideo = document.createElement("video")),
-              this.blankVideo.setAttribute("playsinline", "playsinline");
+            ((this.blankVideo = document.createElement("video")),
+              this.blankVideo.setAttribute("playsinline", "playsinline"));
             var e = document.createElement("source");
-            (e.src =
+            ((e.src =
               "data:video/mp4;base64, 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"),
-              this.blankVideo.appendChild(e);
+              this.blankVideo.appendChild(e));
           }),
           (e.prototype.initAdsLoader = function () {
             var e = this;
@@ -4804,14 +4817,14 @@
             });
           }),
           (e.prototype.resize = function (e, t, i) {
-            void 0 === i && (i = google.ima.ViewMode.NORMAL),
+            (void 0 === i && (i = google.ima.ViewMode.NORMAL),
               (this.currentWidth = e),
               (this.currentHeight = t),
-              this.adsManager && this.adsManager.resize(e, t, i);
+              this.adsManager && this.adsManager.resize(e, t, i));
           }),
           (e.prototype.onAdsManagerLoaded = function (e) {
             var t = new google.ima.AdsRenderingSettings();
-            (t.enablePreloading = !0),
+            ((t.enablePreloading = !0),
               (t.restoreCustomPlaybackStateOnAdBreakComplete = !0),
               (t.mimeTypes =
                 S() || y() || w()
@@ -4823,23 +4836,23 @@
               this.currentRequestIsMuted && this.adsManager.setVolume(0),
               this.allowedToPlayAd
                 ? (this.attachAdEvents(), a.dispatchEvent(n.ads.ready))
-                : this.tearDown();
+                : this.tearDown());
           }),
           (e.prototype.setVolume = function (e) {
-            (this.volume = e),
+            ((this.volume = e),
               this.adsManager &&
                 this.adsManager.setVolume(
                   Math.max(0, Math.min(1, this.volume)),
-                );
+                ));
           }),
           (e.prototype.startPlayback = function () {
             try {
-              this.adsManager.init(
+              (this.adsManager.init(
                 this.currentWidth,
                 this.currentHeight,
                 google.ima.ViewMode.NORMAL,
               ),
-                this.adsManager.start();
+                this.adsManager.start());
             } catch (e) {
               this.videoElement.play();
             }
@@ -4848,14 +4861,14 @@
             this.adsManager.start();
           }),
           (e.prototype.stopPlayback = function () {
-            a.dispatchEvent(n.ads.stopped), this.tearDown();
+            (a.dispatchEvent(n.ads.stopped), this.tearDown());
           }),
           (e.prototype.resumeAd = function () {
-            a.dispatchEvent(n.ads.video.resumed),
-              this.adsManager && this.adsManager.resume();
+            (a.dispatchEvent(n.ads.video.resumed),
+              this.adsManager && this.adsManager.resume());
           }),
           (e.prototype.tearDown = function () {
-            this.adsManager &&
+            (this.adsManager &&
               (this.adsManager.stop(),
               this.adsManager.destroy(),
               (this.adsManager = null)),
@@ -4866,12 +4879,12 @@
                 this.adsLoader.destroy(),
                 (this.adsLoader = null),
                 this.initAdsLoader()),
-              (this.runningAd = !1);
+              (this.runningAd = !1));
           }),
           (e.prototype.attachAdEvents = function () {
             var e = this,
               t = google.ima.AdEvent.Type;
-            this.adsManager.addEventListener(
+            (this.adsManager.addEventListener(
               google.ima.AdErrorEvent.Type.AD_ERROR,
               this.onAdError,
               !1,
@@ -4890,7 +4903,7 @@
                 t.AD_BUFFERING,
               ].forEach(function (t) {
                 e.adsManager.addEventListener(t, e.onAdEvent, !1, e);
-              });
+              }));
           }),
           (e.prototype.onAdEvent = function (e) {
             var t = this,
@@ -4900,15 +4913,15 @@
                 a.dispatchEvent(n.ads.video.progress, e.getAdData());
                 break;
               case google.ima.AdEvent.Type.STARTED:
-                (e.remainingTime = this.adsManager.getRemainingTime()),
+                ((e.remainingTime = this.adsManager.getRemainingTime()),
                   e.remainingTime <= 0 && (e.remainingTime = 15),
                   i.isLinear() ||
                     (this.bannerTimeout = window.setTimeout(
                       function () {
-                        a.dispatchEvent(n.ads.completed, {
+                        (a.dispatchEvent(n.ads.completed, {
                           rewardAllowed: !!e.rewardAllowed,
                         }),
-                          t.tearDown();
+                          t.tearDown());
                       },
                       1e3 * (e.remainingTime + 1),
                     )),
@@ -4917,20 +4930,20 @@
                   }),
                   a.dispatchEvent(n.ads.started, {
                     duration: i.getDuration(),
-                  });
+                  }));
                 break;
               case google.ima.AdEvent.Type.COMPLETE:
-                a.dispatchEvent(n.ads.completed, {
+                (a.dispatchEvent(n.ads.completed, {
                   rewardAllowed: !0,
                 }),
-                  this.tearDown();
+                  this.tearDown());
                 break;
               case google.ima.AdEvent.Type.ALL_ADS_COMPLETED:
               case google.ima.AdEvent.Type.USER_CLOSE:
                 this.tearDown();
                 break;
               case google.ima.AdEvent.Type.PAUSED:
-                this.adsManager.pause(), a.dispatchEvent(n.ads.video.paused);
+                (this.adsManager.pause(), a.dispatchEvent(n.ads.video.paused));
                 break;
               case google.ima.AdEvent.Type.AD_BUFFERING:
                 a.dispatchEvent(n.ads.video.buffering);
@@ -4939,11 +4952,11 @@
                 a.dispatchEvent(n.ads.video.clicked);
                 break;
               case google.ima.AdEvent.Type.SKIPPED:
-                a.dispatchEvent(n.ads.skipped),
+                (a.dispatchEvent(n.ads.skipped),
                   a.dispatchEvent(n.ads.completed, {
                     rewardAllowed: !0,
                   }),
-                  document.activeElement && document.activeElement.blur();
+                  document.activeElement && document.activeElement.blur());
                 break;
               case google.ima.AdEvent.Type.IMPRESSION:
                 a.dispatchEvent(n.ads.impression);
@@ -4977,17 +4990,17 @@
       const Pe = function (e) {
         return new Promise(function (t, i) {
           var n = document.createElement("script");
-          (n.type = "text/javascript"), (n.async = !0), (n.src = e);
+          ((n.type = "text/javascript"), (n.async = !0), (n.src = e));
           var r = function () {
             (n.readyState &&
               "loaded" !== n.readyState &&
               "complete" !== n.readyState) ||
               (t(), (n.onload = null), (n.onreadystatechange = null));
           };
-          (n.onload = r),
+          ((n.onload = r),
             (n.onreadystatechange = r),
             (n.onerror = i),
-            document.head.appendChild(n);
+            document.head.appendChild(n));
         });
       };
       var Be = function (e, t, i, n) {
@@ -5053,7 +5066,7 @@
             return function (s) {
               return (function (o) {
                 if (i) throw new TypeError("Generator is already executing.");
-                for (; a; )
+                for (; a;)
                   try {
                     if (
                       ((i = 1),
@@ -5081,16 +5094,18 @@
                           }
                         );
                       case 5:
-                        a.label++, (n = o[1]), (o = [0]);
+                        (a.label++, (n = o[1]), (o = [0]));
                         continue;
                       case 7:
-                        (o = a.ops.pop()), a.trys.pop();
+                        ((o = a.ops.pop()), a.trys.pop());
                         continue;
                       default:
                         if (
-                          !((r = a.trys),
-                          (r = r.length > 0 && r[r.length - 1]) ||
-                            (6 !== o[0] && 2 !== o[0]))
+                          !(
+                            (r = a.trys),
+                            (r = r.length > 0 && r[r.length - 1]) ||
+                              (6 !== o[0] && 2 !== o[0])
+                          )
                         ) {
                           a = 0;
                           continue;
@@ -5103,19 +5118,19 @@
                           break;
                         }
                         if (6 === o[0] && a.label < r[1]) {
-                          (a.label = r[1]), (r = o);
+                          ((a.label = r[1]), (r = o));
                           break;
                         }
                         if (r && a.label < r[2]) {
-                          (a.label = r[2]), a.ops.push(o);
+                          ((a.label = r[2]), a.ops.push(o));
                           break;
                         }
-                        r[2] && a.ops.pop(), a.trys.pop();
+                        (r[2] && a.ops.pop(), a.trys.pop());
                         continue;
                     }
                     o = t.call(e, a);
                   } catch (e) {
-                    (o = [6, e]), (n = 0);
+                    ((o = [6, e]), (n = 0));
                   } finally {
                     i = r = 0;
                   }
@@ -5207,7 +5222,7 @@
                         (s = e.json) ? [4, e.json()] : [3, 2]
                       );
                     case 1:
-                      (s = p.sent()), (p.label = 2);
+                      ((s = p.sent()), (p.label = 2));
                     case 2:
                       if (
                         ((i = r.apply(n, [
@@ -5236,12 +5251,12 @@
                         navigator.sendBeacon(d, i);
                       else
                         try {
-                          (A = new XMLHttpRequest()).open("POST", d, !0),
-                            A.send(i);
+                          ((A = new XMLHttpRequest()).open("POST", d, !0),
+                            A.send(i));
                         } catch (e) {}
                       return [3, 4];
                     case 3:
-                      return p.sent(), [3, 4];
+                      return (p.sent(), [3, 4]);
                     case 4:
                       return [2];
                   }
@@ -5313,7 +5328,7 @@
             return function (s) {
               return (function (o) {
                 if (i) throw new TypeError("Generator is already executing.");
-                for (; a; )
+                for (; a;)
                   try {
                     if (
                       ((i = 1),
@@ -5341,16 +5356,18 @@
                           }
                         );
                       case 5:
-                        a.label++, (n = o[1]), (o = [0]);
+                        (a.label++, (n = o[1]), (o = [0]));
                         continue;
                       case 7:
-                        (o = a.ops.pop()), a.trys.pop();
+                        ((o = a.ops.pop()), a.trys.pop());
                         continue;
                       default:
                         if (
-                          !((r = a.trys),
-                          (r = r.length > 0 && r[r.length - 1]) ||
-                            (6 !== o[0] && 2 !== o[0]))
+                          !(
+                            (r = a.trys),
+                            (r = r.length > 0 && r[r.length - 1]) ||
+                              (6 !== o[0] && 2 !== o[0])
+                          )
                         ) {
                           a = 0;
                           continue;
@@ -5363,19 +5380,19 @@
                           break;
                         }
                         if (6 === o[0] && a.label < r[1]) {
-                          (a.label = r[1]), (r = o);
+                          ((a.label = r[1]), (r = o));
                           break;
                         }
                         if (r && a.label < r[2]) {
-                          (a.label = r[2]), a.ops.push(o);
+                          ((a.label = r[2]), a.ops.push(o));
                           break;
                         }
-                        r[2] && a.ops.pop(), a.trys.pop();
+                        (r[2] && a.ops.pop(), a.trys.pop());
                         continue;
                     }
                     o = t.call(e, a);
                   } catch (e) {
-                    (o = [6, e]), (n = 0);
+                    ((o = [6, e]), (n = 0));
                   } finally {
                     i = r = 0;
                   }
@@ -5503,7 +5520,7 @@
             return function (s) {
               return (function (o) {
                 if (i) throw new TypeError("Generator is already executing.");
-                for (; a; )
+                for (; a;)
                   try {
                     if (
                       ((i = 1),
@@ -5531,16 +5548,18 @@
                           }
                         );
                       case 5:
-                        a.label++, (n = o[1]), (o = [0]);
+                        (a.label++, (n = o[1]), (o = [0]));
                         continue;
                       case 7:
-                        (o = a.ops.pop()), a.trys.pop();
+                        ((o = a.ops.pop()), a.trys.pop());
                         continue;
                       default:
                         if (
-                          !((r = a.trys),
-                          (r = r.length > 0 && r[r.length - 1]) ||
-                            (6 !== o[0] && 2 !== o[0]))
+                          !(
+                            (r = a.trys),
+                            (r = r.length > 0 && r[r.length - 1]) ||
+                              (6 !== o[0] && 2 !== o[0])
+                          )
                         ) {
                           a = 0;
                           continue;
@@ -5553,19 +5572,19 @@
                           break;
                         }
                         if (6 === o[0] && a.label < r[1]) {
-                          (a.label = r[1]), (r = o);
+                          ((a.label = r[1]), (r = o));
                           break;
                         }
                         if (r && a.label < r[2]) {
-                          (a.label = r[2]), a.ops.push(o);
+                          ((a.label = r[2]), a.ops.push(o));
                           break;
                         }
-                        r[2] && a.ops.pop(), a.trys.pop();
+                        (r[2] && a.ops.pop(), a.trys.pop());
                         continue;
                     }
                     o = t.call(e, a);
                   } catch (e) {
-                    (o = [6, e]), (n = 0);
+                    ((o = [6, e]), (n = 0));
                   } finally {
                     i = r = 0;
                   }
@@ -5725,7 +5744,7 @@
             return function (s) {
               return (function (o) {
                 if (i) throw new TypeError("Generator is already executing.");
-                for (; a; )
+                for (; a;)
                   try {
                     if (
                       ((i = 1),
@@ -5753,16 +5772,18 @@
                           }
                         );
                       case 5:
-                        a.label++, (n = o[1]), (o = [0]);
+                        (a.label++, (n = o[1]), (o = [0]));
                         continue;
                       case 7:
-                        (o = a.ops.pop()), a.trys.pop();
+                        ((o = a.ops.pop()), a.trys.pop());
                         continue;
                       default:
                         if (
-                          !((r = a.trys),
-                          (r = r.length > 0 && r[r.length - 1]) ||
-                            (6 !== o[0] && 2 !== o[0]))
+                          !(
+                            (r = a.trys),
+                            (r = r.length > 0 && r[r.length - 1]) ||
+                              (6 !== o[0] && 2 !== o[0])
+                          )
                         ) {
                           a = 0;
                           continue;
@@ -5775,19 +5796,19 @@
                           break;
                         }
                         if (6 === o[0] && a.label < r[1]) {
-                          (a.label = r[1]), (r = o);
+                          ((a.label = r[1]), (r = o));
                           break;
                         }
                         if (r && a.label < r[2]) {
-                          (a.label = r[2]), a.ops.push(o);
+                          ((a.label = r[2]), a.ops.push(o));
                           break;
                         }
-                        r[2] && a.ops.pop(), a.trys.pop();
+                        (r[2] && a.ops.pop(), a.trys.pop());
                         continue;
                     }
                     o = t.call(e, a);
                   } catch (e) {
-                    (o = [6, e]), (n = 0);
+                    ((o = [6, e]), (n = 0));
                   } finally {
                     i = r = 0;
                   }
@@ -5829,7 +5850,7 @@
                     [3, 5]
                   );
                 case 4:
-                  return (i = n.sent()), console.log(i), [3, 5];
+                  return ((i = n.sent()), console.log(i), [3, 5]);
                 case 5:
                   return [2];
               }
@@ -5838,7 +5859,7 @@
         };
       const Qe = function () {
         for (var e = Math.floor(Date.now() / 1e3), t = "", i = 0; i < 4; i++)
-          (t = String.fromCharCode(255 & e) + t), (e >>= 8);
+          ((t = String.fromCharCode(255 & e) + t), (e >>= 8));
         if (window.crypto && crypto.getRandomValues && Uint32Array) {
           var n = new Uint32Array(12);
           crypto.getRandomValues(n);
@@ -5943,7 +5964,7 @@
                       })(d.adUnitPath),
                       k = t.isEmpty,
                       y = parseFloat(g.hb_pb);
-                    isNaN(y) && (y = void 0),
+                    (isNaN(y) && (y = void 0),
                       at.track(n.tracking.ads.display.impression, {
                         size: d.size,
                         opportunityId: d.opportunityId,
@@ -5962,7 +5983,7 @@
                         dfpCampaignId: p,
                         isEmpty: k,
                         adDomain: v,
-                      });
+                      }));
                   }
                 });
             });
@@ -5984,7 +6005,7 @@
               }),
               i = "/21682198607/debug-display/debug-display-" + e,
               n = "desktop";
-            y() && (n = "mobile"), w() && (n = "tablet");
+            (y() && (n = "mobile"), w() && (n = "tablet"));
             var o = parseInt(I("site_id"), 10) || 0;
             return (
               r.debug ||
@@ -6025,11 +6046,11 @@
               ),
               this.clearIGDAd(e));
             var s = this.getDisplaySlotConfig(t);
-            this.slotMap.set(s.id, s),
+            (this.slotMap.set(s.id, s),
               (s.opportunityId = n),
-              (s.duringGameplayFn = r);
+              (s.duringGameplayFn = r));
             var d = document.createElement("div");
-            (d.id = s.id),
+            ((d.id = s.id),
               (d.className = "poki-ad-slot"),
               (d.style.width = s.width + "px"),
               (d.style.height = s.height + "px"),
@@ -6056,11 +6077,11 @@
                   threshold: 1,
                 },
               )),
-              s.intersectionObserver.observe(d);
+              s.intersectionObserver.observe(d));
           }),
           (e.prototype.setupGPT = function (e, t) {
             var i;
-            (e.gptSlot = window.googletag
+            ((e.gptSlot = window.googletag
               .defineSlot(e.adUnitPath, [e.width, e.height], e.id)
               .addService(window.googletag.pubads())),
               window.googletag.enableServices(),
@@ -6070,7 +6091,7 @@
                 null === (n = e.gptSlot) ||
                   void 0 === n ||
                   n.setTargeting(i, t[i]);
-              });
+              }));
           }),
           (e.prototype.requestAd = function (e) {
             var t;
@@ -6096,7 +6117,7 @@
                       ]))),
                   window.googletag.display(e.id));
               };
-            window.apstag && i++,
+            (window.apstag && i++,
               tt.prebidAvailable && i++,
               window.apstag &&
                 window.apstag.fetchBids(
@@ -6121,7 +6142,7 @@
                     r();
                   },
                 }),
-              window.apstag || tt.prebidAvailable || r();
+              window.apstag || tt.prebidAvailable || r());
           }),
           (e.prototype.clearIGDAd = function (e) {
             var t,
@@ -6138,10 +6159,10 @@
                       t.disconnect(),
                     r.gptSlot && googletag.destroySlots([r.gptSlot]);
                   e.lastChild;
-
                 )
                   e.removeChild(e.lastChild);
-                e.removeAttribute("data-poki-ad-id"), this.slotMap.delete(r.id);
+                (e.removeAttribute("data-poki-ad-id"),
+                  this.slotMap.delete(r.id));
               }
             } else console.error("destroyAd called on a container without ad");
           }),
@@ -6184,11 +6205,11 @@
             function i() {
               this.constructor = e;
             }
-            Xe(e, t),
+            (Xe(e, t),
               (e.prototype =
                 null === t
                   ? Object.create(t)
-                  : ((i.prototype = t.prototype), new i()));
+                  : ((i.prototype = t.prototype), new i())));
           }),
         Ve = (function (e) {
           function t() {
@@ -6215,7 +6236,7 @@
                 n = function () {
                   --i > 0 || t.allBidsBack(e.id);
                 };
-              window.apstag &&
+              (window.apstag &&
                 (i++,
                 window.apstag.fetchBids(
                   {
@@ -6229,19 +6250,19 @@
                     timeout: 1500,
                   },
                   function (t) {
-                    t && t.length > 0 && (e.amznTargetting = t[0]), n();
+                    (t && t.length > 0 && (e.amznTargetting = t[0]), n());
                   },
                 )),
                 window.pbjs.requestBids({
                   adUnitCodes: [e.adUnitPath],
                   bidsBackHandler: function () {
-                    (e.pbjsTargetting =
+                    ((e.pbjsTargetting =
                       window.pbjs.getAdserverTargetingForAdUnitCode([
                         e.adUnitPath,
                       ])),
-                      n();
+                      n());
                   },
-                });
+                }));
             }),
             (t.prototype.allBidsBack = function (e) {
               var t,
@@ -6251,7 +6272,7 @@
                 a = this.slotMap.get(e);
               if (a) {
                 var s = document.createElement("iframe");
-                s.setAttribute("frameborder", "0"),
+                (s.setAttribute("frameborder", "0"),
                   s.setAttribute("scrolling", "no"),
                   s.setAttribute("marginheight", "0"),
                   s.setAttribute("marginwidth", "0"),
@@ -6259,7 +6280,7 @@
                   s.setAttribute("leftmargin", "0"),
                   s.setAttribute("allowtransparency", "true"),
                   s.setAttribute("width", "" + a.width),
-                  s.setAttribute("height", "" + a.height);
+                  s.setAttribute("height", "" + a.height));
                 var d = document.getElementById(a.id);
                 if (d) {
                   d.appendChild(s);
@@ -6289,7 +6310,7 @@
                           ? void 0
                           : i.amznbid),
                       z[p] || 0);
-                  m > u
+                  (m > u
                     ? ((h =
                         null === (r = null == a ? void 0 : a.amznTargetting) ||
                         void 0 === r
@@ -6333,7 +6354,7 @@
                             ? a.intersectingTimer ||
                               (a.intersectingTimer = setTimeout(function () {
                                 var t;
-                                null === (t = a.intersectionObserver) ||
+                                (null === (t = a.intersectionObserver) ||
                                   void 0 === t ||
                                   t.unobserve(e.target),
                                   D({
@@ -6345,7 +6366,7 @@
                                     p4d_version_id: $e.versionId,
                                     bidder: l,
                                     bid: u,
-                                  });
+                                  }));
                               }, 1e3))
                             : a.intersectingTimer &&
                               (clearTimeout(a.intersectingTimer),
@@ -6356,7 +6377,7 @@
                         threshold: 0.5,
                       },
                     )),
-                    a.intersectionObserver.observe(d);
+                    a.intersectionObserver.observe(d));
                 } else console.error("IGD error - container not found", e);
               }
             }),
@@ -6429,7 +6450,7 @@
         },
         et = (function () {
           function e() {
-            (this.autoStartOnReady = !1),
+            ((this.autoStartOnReady = !1),
               (this.criteria = {}),
               (this.debugIsOverwritten = !1),
               (this.handlers = {}),
@@ -6458,7 +6479,7 @@
                       try {
                         localStorage.setItem(e, t);
                       } catch (i) {
-                        (be = !1), (ke[e] = t);
+                        ((be = !1), (ke[e] = t));
                       }
                     else ke[e] = t;
                   })("playerAge", e);
@@ -6469,11 +6490,11 @@
               (this.sdkNotBootedButCalled = function () {
                 console.error("The Poki SDK has not yet been initialized");
               }),
-              (this.IGD = $() ? new We() : new Fe());
+              (this.IGD = $() ? new We() : new Fe()));
             var e = I("pokiDebug");
-            "" !== e &&
+            ("" !== e &&
               (this.setDebug("true" === e), (this.debugIsOverwritten = !0)),
-              "" !== I("pokiLogging") && this.setLogging(!0);
+              "" !== I("pokiLogging") && this.setLogging(!0));
           }
           return (
             (e.prototype.init = function (e) {
@@ -6507,18 +6528,18 @@
                 h = void 0 === p ? 1 : p,
                 m = i.waterfallRetries,
                 g = i.wrapper;
-              (window.googletag = window.googletag || {
+              ((window.googletag = window.googletag || {
                 cmd: [],
               }),
                 (window.pbjs = window.pbjs || {
                   que: [],
-                });
+                }));
               var f = parseInt(I("site_id"), 10) || 0;
-              (this.isBot = "1" === I("bot")),
+              ((this.isBot = "1" === I("bot")),
                 this.setupDefaultEvents(),
                 at.setupDefaultEvents(),
                 e.GetIsPokiIFrame() && ye(),
-                setTimeout(b.trackSavegames, 1e4);
+                setTimeout(b.trackSavegames, 1e4));
               var v = Je({}, d),
                 k = je;
               r.debug &&
@@ -6534,7 +6555,7 @@
                     : "" !== E
                       ? "1" === E
                       : void 0;
-              x &&
+              (x &&
                 void 0 !== C &&
                 (S = function () {
                   return Promise.resolve({
@@ -6544,7 +6565,7 @@
                 }),
                 window.addEventListener("resize", this.resize.bind(this), !1),
                 this.debugIsOverwritten || this.setDebug(r.debug || s),
-                this.debugTouchOverlayController && (y() || w()) && Ke();
+                this.debugTouchOverlayController && (y() || w()) && Ke());
               var T = [k(), S()],
                 _ = Ye(Ye([], T, !0), [Ge()], !1);
               this.isBot ||
@@ -6582,7 +6603,7 @@
                   e)
                 ) {
                   $e.gameId || ($e.gameId = e.gameId);
-                  ["7fb1fd45-24ce-4ade-b5c4-9ee55ec99526"].includes(
+                  (["7fb1fd45-24ce-4ade-b5c4-9ee55ec99526"].includes(
                     $e.gameId,
                   ) &&
                     (y() || w()) &&
@@ -6590,16 +6611,16 @@
                     (v.adTiming = e.adTiming),
                     (v.customCriteria = Je(Je({}, v.customCriteria), {
                       p4d_game_id: $e.gameId,
-                    }));
+                    })));
                 }
-                Ee(t.country) &&
+                (Ee(t.country) &&
                   !r.debug &&
                   (W(),
                   console.debug("GDPR - waiting for __tcfapi callback"),
                   window.__tcfapi("ping", 2, function () {
-                    console.debug("GDPR - __tcfapi callback received"),
+                    (console.debug("GDPR - __tcfapi callback received"),
                       (t.installedTCFv2 = !0),
-                      o && a.dispatchEvent(n.ready);
+                      o && a.dispatchEvent(n.ready));
                   }),
                   setTimeout(function () {
                     t.installedTCFv2 ||
@@ -6613,9 +6634,9 @@
                     (J(),
                     console.debug("USPrivacy - waiting for __uspapi callback"),
                     window.__uspapi("uspPing", 1, function () {
-                      console.debug("USPrivacy - __uspapi callback received"),
+                      (console.debug("USPrivacy - __uspapi callback received"),
                         (t.installedUSP = !0),
-                        o && a.dispatchEvent(n.ready);
+                        o && a.dispatchEvent(n.ready));
                     }),
                     setTimeout(function () {
                       t.installedUSP ||
@@ -6623,16 +6644,16 @@
                           "USPrivacy - No __uspapi callback after 2s, verify implementation!",
                         ),
                         o && a.dispatchEvent(n.ready));
-                    }, 2e3));
+                    }, 2e3)));
               };
               return Promise.all(_)
                 .catch(function () {
-                  Promise.all(T).then(function (e) {
+                  (Promise.all(T).then(function (e) {
                     var t = e[0],
                       i = e[1];
                     P(t, i, !1);
                   }),
-                    a.dispatchEvent(n.adblocked);
+                    a.dispatchEvent(n.adblocked));
                 })
                 .then(function (e) {
                   if (void 0 !== e) {
@@ -6640,14 +6661,14 @@
                       o = e[0],
                       s = e[1],
                       d = e[2];
-                    P(o, s),
+                    (P(o, s),
                       (t.adSettings = d),
                       (i = d.blocklist),
                       (L = i || []),
                       X(c, t.country, d.bidderLimitation),
-                      r.debug && (v.adTiming.startAdsAfter = 0);
+                      r.debug && (v.adTiming.startAdsAfter = 0));
                     var A = I("force_ad") || I("gd_force_ad") || !1;
-                    A &&
+                    (A &&
                       ((v.adTiming = {
                         preroll: !0,
                         timeBetweenAds: 12e4,
@@ -6671,13 +6692,13 @@
                         siteID: f,
                         country: t.country,
                       })),
-                      t.IGD.setupSlotRenderEndedListener();
+                      t.IGD.setupSlotRenderEndedListener());
                     var l = Ee(t.country);
-                    V(u, t.country, l, d.bidderLimitation),
+                    (V(u, t.country, l, d.bidderLimitation),
                       (t.isInitialized = !0),
                       t.isCCPA || l
                         ? r.debug && a.dispatchEvent(n.ready)
-                        : a.dispatchEvent(n.ready);
+                        : a.dispatchEvent(n.ready));
                   }
                 });
             }),
@@ -6747,9 +6768,9 @@
                                   position: u,
                                 },
                               );
-                              this.playerSkin.show(),
+                              (this.playerSkin.show(),
                                 this.resize(),
-                                this.waterfall.start(p, u);
+                                this.waterfall.start(p, u));
                             }
                           else
                             a.dispatchEvent(n.ads.limit, {
@@ -6841,8 +6862,8 @@
                 : (this.startStartAdsAfterTimerOnInit = !0);
             }),
             (e.prototype.enableSettings = function (e) {
-              (this.criteria = Je({}, e.customCriteria)),
-                (this.adTimings = new c(e.adTiming));
+              ((this.criteria = Je({}, e.customCriteria)),
+                (this.adTimings = new c(e.adTiming)));
             }),
             (e.prototype.togglePlayerAdvertisingConsent = function (e) {
               if (e) {
@@ -6870,10 +6891,10 @@
               } else this.disableProgrammatic();
             }),
             (e.prototype.disableProgrammatic = function () {
-              (e.childDirected = !0), (this.programmaticAdsEnabled = !1);
+              ((e.childDirected = !0), (this.programmaticAdsEnabled = !1));
             }),
             (e.prototype.enableProgrammatic = function () {
-              (e.childDirected = !1), (this.programmaticAdsEnabled = !0);
+              ((e.childDirected = !1), (this.programmaticAdsEnabled = !0));
             }),
             (e.prototype.getProgrammaticAdsEnabled = function () {
               return this.programmaticAdsEnabled;
@@ -6925,11 +6946,11 @@
                 (this.playerSkin.hidePauseButton(), this.ima.resumeAd());
             }),
             (e.prototype.skipAd = function () {
-              this.stopAd(),
+              (this.stopAd(),
                 this.callHandler("onFinish", {
                   type: n.ads.completed,
                   rewardAllowed: !0,
-                });
+                }));
             }),
             (e.prototype.muteAd = function () {
               if (!this.sdkBooted) return this.sdkNotBootedButCalled();
@@ -6945,22 +6966,22 @@
             }),
             (e.prototype.setupDefaultEvents = function () {
               var e = this;
-              a.addEventListener(n.ready, function () {
-                (e.sdkBooted = !0), e.callHandler("onReady");
+              (a.addEventListener(n.ready, function () {
+                ((e.sdkBooted = !0), e.callHandler("onReady"));
               }),
                 a.addEventListener(n.adblocked, function () {
-                  (e.sdkBooted = !0),
+                  ((e.sdkBooted = !0),
                     (e.sdkImaError = !0),
-                    e.callHandler("onAdblocked");
+                    e.callHandler("onAdblocked"));
                 }),
                 a.addEventListener(n.ads.ready, function () {
-                  (e.adReady = !0), e.autoStartOnReady && e.startAd();
+                  ((e.adReady = !0), e.autoStartOnReady && e.startAd());
                 }),
                 a.addEventListener(n.ads.started, function () {
-                  e.playerSkin.hideSpinner(),
+                  (e.playerSkin.hideSpinner(),
                     e.callHandler("onStart", {
                       type: n.ads.limit,
-                    });
+                    }));
                 }),
                 a.addEventListener(n.ads.video.paused, function () {
                   e.playerSkin.showPauseButton();
@@ -7003,9 +7024,9 @@
                   n.ads.completed,
                 ].forEach(function (t) {
                   a.addEventListener(t, function () {
-                    e.playerSkin && e.playerSkin.hide(), (e.adReady = !1);
+                    (e.playerSkin && e.playerSkin.hide(), (e.adReady = !1));
                   });
-                });
+                }));
             }),
             (e.prototype.genericCriteria = function () {
               var e = {},
@@ -7051,7 +7072,7 @@
               );
             }
             var o = t || {};
-            $e.gameId &&
+            ($e.gameId &&
               $e.versionId &&
               (o.pokifordevs = {
                 game_id: $e.gameId,
@@ -7063,7 +7084,7 @@
                   content: o,
                 },
                 "*",
-              );
+              ));
           }),
           e
         );
@@ -7235,7 +7256,8 @@
 
       function lt() {
         return (
-          ct || ((ct = Math.random().toString(36).substr(2, 9)), p(dt, ct)), ct
+          ct || ((ct = Math.random().toString(36).substr(2, 9)), p(dt, ct)),
+          ct
         );
       }
 
@@ -7256,7 +7278,7 @@
               if (navigator.sendBeacon) navigator.sendBeacon(i, t);
               else {
                 var n = new XMLHttpRequest();
-                n.open("POST", i, !0), n.send(t);
+                (n.open("POST", i, !0), n.send(t));
               }
               At = Date.now() + 100;
             } catch (e) {
@@ -7269,7 +7291,7 @@
         t().report.subscribe(function (e) {
           if ("Script error." === e.message && window.pokiLastCatch) {
             var i = window.pokiLastCatch;
-            (window.pokiLastCatch = null), t().report(i);
+            ((window.pokiLastCatch = null), t().report(i));
           } else ut(e);
         }),
         (window.onunhandledrejection = function (e) {
@@ -7296,7 +7318,7 @@
         ht = (function () {
           function t() {
             var t = this;
-            (this.gameStarted = !1),
+            ((this.gameStarted = !1),
               (this.SDK = new tt()),
               (this.gameplayStartCounter = 0),
               (this.gameplayStopCounter = 0),
@@ -7305,17 +7327,17 @@
                 return (
                   void 0 === e && (e = {}),
                   new Promise(function (i, r) {
-                    t.SDK.init(
+                    (t.SDK.init(
                       pt(
                         {
                           onReady: function () {
                             if (I("preroll")) {
                               var e = t.SDK.adTimings.prerollPossible;
-                              (t.SDK.adTimings.prerollPossible = function () {
+                              ((t.SDK.adTimings.prerollPossible = function () {
                                 return !0;
                               }),
                                 t.commercialBreak(),
-                                (t.SDK.adTimings.prerollPossible = e);
+                                (t.SDK.adTimings.prerollPossible = e));
                             }
                             i();
                           },
@@ -7326,7 +7348,7 @@
                     ),
                       it.sendMessage(n.message.sdkDetails, {
                         version: "2.263.0",
-                      });
+                      }));
                   })
                 );
               }),
@@ -7335,7 +7357,7 @@
               }),
               (this.gameLoadingProgress = function (e) {
                 var t = {};
-                void 0 !== e.percentageDone &&
+                (void 0 !== e.percentageDone &&
                   (t.percentageDone = Number(e.percentageDone)),
                   void 0 !== e.kbLoaded && (t.kbLoaded = Number(e.kbLoaded)),
                   void 0 !== e.kbTotal && (t.kbTotal = Number(e.kbTotal)),
@@ -7345,7 +7367,7 @@
                     (t.filesLoaded = Number(e.filesLoaded)),
                   void 0 !== e.filesTotal &&
                     (t.filesTotal = Number(e.filesTotal)),
-                  at.track(n.tracking.screen.gameLoadingProgress, t);
+                  at.track(n.tracking.screen.gameLoadingProgress, t));
               }),
               (this.gameLoadingStart = function () {
                 var e, t;
@@ -7366,7 +7388,7 @@
               (this.gameLoadingFinished = function () {
                 var e, t, i, r, o;
                 try {
-                  (i = performance
+                  ((i = performance
                     .getEntriesByType("resource")
                     .map(function (e) {
                       return e.transferSize;
@@ -7376,7 +7398,7 @@
                     })),
                     (i +=
                       performance.getEntriesByType("navigation")[0]
-                        .transferSize);
+                        .transferSize));
                 } catch (e) {}
                 at.track(n.tracking.screen.gameLoadingFinished, {
                   transferSize: i,
@@ -7407,7 +7429,7 @@
                 });
               }),
               (this.gameplayStart = function (e) {
-                t.gameplayStartCounter++,
+                (t.gameplayStartCounter++,
                   (t.duringGameplay = !0),
                   t.gameStarted ||
                     ((t.gameStarted = !0),
@@ -7418,13 +7440,13 @@
                     pt(pt({}, e), {
                       playId: t.gameplayStartCounter,
                     }),
-                  );
+                  ));
               }),
               (this.gameInteractive = function () {
                 at.track(n.tracking.screen.gameInteractive);
               }),
               (this.gameplayStop = function (e) {
-                t.gameplayStopCounter++,
+                (t.gameplayStopCounter++,
                   (t.duringGameplay = !1),
                   at.track(
                     n.tracking.screen.gameplayStop,
@@ -7432,24 +7454,24 @@
                       playId: t.gameplayStartCounter,
                       stopId: t.gameplayStopCounter,
                     }),
-                  );
+                  ));
               }),
               (this.roundStart = function (e) {
-                void 0 === e && (e = ""),
+                (void 0 === e && (e = ""),
                   (e = String(e)),
                   at.track(n.tracking.screen.roundStart, {
                     identifier: e,
-                  });
+                  }));
               }),
               (this.roundEnd = function (e) {
-                void 0 === e && (e = ""),
+                (void 0 === e && (e = ""),
                   (e = String(e)),
                   at.track(n.tracking.screen.roundEnd, {
                     identifier: e,
-                  });
+                  }));
               }),
               (this.customEvent = function (e, i, r) {
-                void 0 === r && (r = {}),
+                (void 0 === r && (r = {}),
                   e && i
                     ? ((e = String(e)),
                       (i = String(i)),
@@ -7462,18 +7484,18 @@
                     : t.error(
                         "customEvent",
                         "customEvent needs at least a noun and a verb",
-                      );
+                      ));
               }),
               (this.commercialBreak = function (e) {
                 return new Promise(function (i) {
                   var r = t.gameStarted
                     ? n.ads.position.midroll
                     : n.ads.position.preroll;
-                  a.clearAnnotations(),
+                  (a.clearAnnotations(),
                     a.setDataAnnotations({
                       opportunityId: Qe(),
                       position: r,
-                    });
+                    }));
                   i(1);
                   /*, at.track(n.tracking.screen.commercialBreak), t.SDK.requestAd({
 								position: r,
@@ -7486,16 +7508,16 @@
               (this.rewardedBreak = function (e) {
                 return new Promise(function (i) {
                   var r = n.ads.position.rewarded;
-                  a.clearAnnotations(),
+                  (a.clearAnnotations(),
                     a.setDataAnnotations({
                       opportunityId: Qe(),
                       position: r,
-                    });
-                  at.track(n.tracking.screen.rewardedBreak), i(!0);
+                    }));
+                  (at.track(n.tracking.screen.rewardedBreak), i(!0));
                 });
               }),
               (this.happyTime = function (e) {
-                void 0 === e && (e = 1),
+                (void 0 === e && (e = 1),
                   ((e = Number(e)) < 0 || e > 1) &&
                     ((e = Math.max(0, Math.min(1, e))),
                     t.warning(
@@ -7505,7 +7527,7 @@
                     )),
                   at.track(n.tracking.screen.happyTime, {
                     intensity: e,
-                  });
+                  }));
               }),
               (this.muteAd = function () {
                 t.SDK.muteAd();
@@ -7514,13 +7536,13 @@
                 e && t.SDK.setPlayerAge(e);
               }),
               (this.togglePlayerAdvertisingConsent = function (e) {
-                at.track(n.tracking.togglePlayerAdvertisingConsent, {
+                (at.track(n.tracking.togglePlayerAdvertisingConsent, {
                   didConsent: e,
                 }),
                   t.SDK.togglePlayerAdvertisingConsent(e),
                   it.sendMessage(n.message.toggleProgrammaticAds, {
                     enabled: t.SDK.getProgrammaticAdsEnabled(),
-                  });
+                  }));
               }),
               (this.displayAd = function (e, i) {
                 a.clearAnnotations();
@@ -7563,13 +7585,13 @@
                       o = Object.keys(e);
                     if (tt.GetIsPokiIFrame()) {
                       var a = I("poki_url");
-                      o.forEach(function (t) {
+                      (o.forEach(function (t) {
                         r.set("gd" + t, e[t]);
                       }),
                         t(a + "?" + r.toString()),
                         it.sendMessage(n.message.setPokiURLParams, {
                           params: e,
-                        });
+                        }));
                     } else
                       window.self === window.top
                         ? (o.forEach(function (t) {
@@ -7604,11 +7626,11 @@
               }),
               (this.error = function (e, t) {
                 console.error("PokiSDK." + e + ": " + t);
-              });
+              }));
           }
           return (
             (t.prototype.setDebug = function (e) {
-              void 0 === e && (e = !0), this.SDK.setDebug(e);
+              (void 0 === e && (e = !0), this.SDK.setDebug(e));
             }),
             (t.prototype.disableProgrammatic = function () {
               this.SDK.disableProgrammatic();
@@ -7624,5 +7646,5 @@
         })();
       var mt = new ht();
       for (var gt in mt) window.PokiSDK[gt] = mt[gt];
-    })();
+    })());
 })();
